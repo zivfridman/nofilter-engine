@@ -153,7 +153,7 @@ if (ROOT / "data" / "landing.json").exists():
     ev = L["event"]; g = L["group"]
     rep = {"TITLE": esc(L["title"]), "SUBTITLE": esc(L["subtitle"]), "URL": f"{SITE_URL}/{L['path']}", "OG": SITE_URL + (ev.get("img") or "/og.jpg"),
            "LOGO": logo_m.group(1) if logo_m else "/logo.png", "PHONE": L["phone"], "PHONE_DISPLAY": L["phone_display"], "WA_TEXT": urllib.parse.quote(L["wa_text"]), "WA_SVG": WA_SVG,
-           "GROUP_LINK": g["link"] or "#", "GROUP_LABEL": esc(g["label"]), "GROUP_SUB": esc(g["sub"]),
+           "GROUP_LINK": g["link"] or "#", "GROUP_IMG": g.get("img") or "/logo.png", "GROUP_LABEL": esc(g["label"]), "GROUP_SUB": esc(g["sub"]),
            "EVENT_LINK": ev["link"] or "#", "EVENT_LABEL": esc(ev["label"]), "EVENT_SUB": esc(ev["sub"]), "EVENT_EMOJI": ev.get("emoji", ""),
            "EVENT_IMG": f'<img src="{ev["img"]}" alt="">' if ev.get("img") else ""}
     for k, v in rep.items(): lt = lt.replace("{{" + k + "}}", v)

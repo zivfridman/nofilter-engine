@@ -47,8 +47,11 @@ h1{margin:4px 0 0;font-size:clamp(30px,8vw,40px);line-height:1.1;font-weight:900
 .tile span{display:block;color:var(--fg-2);font-size:12.5px;margin-top:4px;line-height:1.35}
 .tile .cta{display:inline-block;margin-top:10px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:800;background:#fff;color:#000}
 .tile.group{background:linear-gradient(160deg,rgba(37,211,102,.35),rgba(37,211,102,.06) 60%),var(--lg-bg)}
-.tile.group .bigicon{position:absolute;left:0;right:0;top:34px;display:grid;place-items:center;opacity:.95}
-.tile.group .bigicon svg{width:96px;height:96px;fill:var(--wa);filter:drop-shadow(0 0 18px rgba(37,211,102,.6))}
+.tile.group .bigicon{position:absolute;left:0;right:0;top:28px;display:grid;place-items:center}
+.tile.group .avatar{position:relative;width:118px;height:118px;border-radius:50%;display:block;box-shadow:0 12px 36px rgba(0,0,0,.6),0 0 0 4px rgba(255,255,255,.1)}
+.tile.group .avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff;position:static}
+.tile.group .avatar i{position:absolute;right:-4px;bottom:-4px;width:40px;height:40px;border-radius:50%;background:var(--wa);border:3px solid #0b1a10;display:grid;place-items:center}
+.tile.group .avatar i svg{width:24px;height:24px;fill:#fff}
 .foot{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:6px;font-size:13px}
 .foot a{color:var(--fg-2);text-decoration:none}.foot a:hover{color:#fff}
 .deal{text-align:center;color:rgba(255,255,255,.45);font-size:12px}
@@ -63,7 +66,7 @@ h1{margin:4px 0 0;font-size:clamp(30px,8vw,40px);line-height:1.1;font-weight:900
   <p class="sub">{{SUBTITLE}}</p>
   <a class="wa" href="https://wa.me/{{PHONE}}?text={{WA_TEXT}}" target="_blank" rel="noopener">{{WA_SVG}}<span>כתבו לי בווטסאפ<small>עונה מהר, בלי בוטים</small></span></a>
   <div class="tiles">
-    <a class="tile group" href="{{GROUP_LINK}}" target="_blank" rel="noopener"><div class="bigicon">{{WA_SVG}}</div><div class="fade"></div><div class="t"><b>{{GROUP_LABEL}}</b><span>{{GROUP_SUB}}</span><em class="cta" style="font-style:normal">הצטרפו לקבוצה ›</em></div></a>
+    <a class="tile group" href="{{GROUP_LINK}}" target="_blank" rel="noopener"><div class="bigicon"><span class="avatar"><img src="{{GROUP_IMG}}" alt=""><i>{{WA_SVG}}</i></span></div><div class="fade"></div><div class="t"><b>{{GROUP_LABEL}}</b><span>{{GROUP_SUB}}</span><em class="cta" style="font-style:normal">הצטרפו לקבוצה ›</em></div></a>
     <a class="tile event" href="{{EVENT_LINK}}" target="_blank" rel="noopener">{{EVENT_IMG}}<div class="fade"></div><div class="ic">{{EVENT_EMOJI}}</div><div class="t"><b>{{EVENT_LABEL}}</b><span>{{EVENT_SUB}}</span><em class="cta" style="font-style:normal">לכרטיסים ›</em></div></a>
   </div>
   <div class="foot"><a href="/">כל האירועים</a><a href="/news">חדשות ומדריכים</a><a href="https://www.instagram.com/no_filter_il" target="_blank" rel="noopener">אינסטגרם</a></div>
