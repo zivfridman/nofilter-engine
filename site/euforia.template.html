@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{TITLE}} | בְּלִי פִילְטֵרִים</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="{{URL}}">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:image" content="{{OG}}">
+<meta property="og:url" content="{{URL}}">
+<meta name="theme-color" content="#061a12">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Unbounded:wght@700;900&display=swap">
+<style>
+:root{--font:Heebo,Arial,sans-serif;--disp:Unbounded,Heebo,sans-serif;--fg:#fff;--fg-2:rgba(255,255,255,.72);--g:#1fb85a;--g2:#0a8f49;--y:#ffd21f;--b:#1e6cff;--sun:#ff7a3d;--wa:#25d366;
+--lg-bg:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 45%,rgba(255,255,255,.10));--lg-bd:rgba(255,255,255,.2);--lg-sh:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.06),0 14px 40px rgba(0,0,0,.45);--lg-blur:blur(22px) saturate(180%)}
+*{box-sizing:border-box}html{background:#04120c;scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--fg);background:#04120c;overflow-x:hidden}
+img{display:block}
+a{color:inherit}
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate}
+.hero video,.hero .fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero .fallback{background:#04120c url(/euforia/hero-poster.jpg) center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#04120c 0%,rgba(4,18,12,.75) 28%,rgba(4,18,12,.15) 60%,rgba(4,18,12,.35) 100%)}
+.hero .grain{position:absolute;inset:0;z-index:-1;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 0}
+.top img{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.flag{display:flex;gap:5px;padding:7px 12px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:12.5px;font-weight:800;letter-spacing:.04em}
+.flag i{width:8px;height:8px;border-radius:50%;display:inline-block;align-self:center}
+.hcontent{position:relative;padding:0 20px calc(28px + env(safe-area-inset-bottom,0px));max-width:720px;margin:0 auto;width:100%;text-align:center}
+.kicker{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--y);margin-bottom:10px}
+h1.logo{font-family:var(--disp);font-weight:900;font-size:clamp(46px,14vw,112px);line-height:.95;margin:0;letter-spacing:-.02em;direction:ltr;background:linear-gradient(180deg,#fff 30%,#ffe88a 70%,#ffb347);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+h1.logo small{display:block;font-size:.26em;letter-spacing:.42em;font-weight:700;color:#fff;-webkit-text-fill-color:#fff;margin-top:6px}
+.dates{margin:16px 0 0;font-size:clamp(17px,4.6vw,22px);font-weight:800}
+.dates span{color:var(--y)}
+.sub{margin:8px 0 0;color:var(--fg-2);font-size:15px}
+.ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;padding:15px 14px;border-radius:18px;text-decoration:none;font-weight:900;font-size:15.5px;border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 12px 30px rgba(0,0,0,.4);transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn svg{width:22px;height:22px;fill:currentColor;flex:0 0 auto}
+.btn.wa{background:linear-gradient(135deg,#2ee07a,#1fb85a);color:#06130b}
+.btn.grp{background:var(--lg-bg);-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);color:#fff}
+.btn.grp.soon{opacity:.75}
+.btn.grp.soon b{display:block;font-size:11px;font-weight:700;color:var(--y);letter-spacing:.06em}
+.scroll{margin-top:18px;color:var(--fg-2);font-size:12px;letter-spacing:.2em}
+/* ---------- sections ---------- */
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+section{padding:54px 0 10px}
+.eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.2em;color:var(--y);text-transform:uppercase;margin:0 0 8px}
+h2{font-size:clamp(28px,7vw,40px);line-height:1.1;margin:0 0 14px;font-weight:900}
+.lead{font-size:17px;line-height:1.75;color:var(--fg-2);margin:0}
+/* timeline */
+.tl{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.ev{display:grid;grid-template-columns:78px 1fr auto;gap:14px;align-items:center;padding:14px;border-radius:22px;background:var(--lg-bg);border:1px solid var(--lg-bd);box-shadow:var(--lg-sh);-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);text-decoration:none;position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
+.ev:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.4)}
+.ev::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,210,31,0) 60%,rgba(255,210,31,.08));pointer-events:none}
+.ev .date{display:flex;flex-direction:column;align-items:center;justify-content:center;height:78px;border-radius:16px;background:linear-gradient(160deg,var(--y),#ff9a3d);color:#1a1200;font-weight:900}
+.ev .date b{font-family:var(--disp);font-size:19px;line-height:1;direction:ltr}
+.ev .date span{font-size:12px;font-weight:800;margin-top:4px}
+.ev .name{font-family:var(--disp);font-weight:900;font-size:clamp(14px,3.9vw,18px);line-height:1.15;direction:ltr;text-align:right;letter-spacing:-.01em}
+.ev .meta{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:6px;color:var(--fg-2);font-size:13px}
+.ev .meta i{font-style:normal;color:var(--y);font-weight:800}
+.ev .tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(31,184,90,.25);border:1px solid rgba(31,184,90,.5);color:#bfffd6}
+.ev .tag.c{background:rgba(255,94,58,.25);border-color:rgba(255,94,58,.5);color:#ffd2c5}
+.ev .go{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:900;font-size:13px;color:#06130b;background:#fff;border-radius:14px;padding:10px 12px;white-space:nowrap}
+.ev .go small{font-weight:700;font-size:11px;color:#3a3a3a}
+/* places */
+.places{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.pl{position:relative;min-height:300px;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;border:1px solid rgba(255,255,255,.18)}
+.pl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pl:hover img{transform:scale(1.05)}
+.pl::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(4,18,12,.97) 0%,rgba(4,18,12,.75) 40%,rgba(4,18,12,.15) 75%,transparent)}
+.pl b,.pl p{position:relative;z-index:1}
+.pl b{font-family:var(--disp);font-size:16px;line-height:1.2;direction:ltr;text-align:right;display:block;margin-bottom:4px}
+.pl p{margin:6px 0 0;color:var(--fg-2);font-size:13.5px;line-height:1.5}
+/* strip */
+.strip{margin:40px -18px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:cover}
+/* faq */
+.faq details{border-bottom:1px solid rgba(255,255,255,.12);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:800;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--y);font-weight:900}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:8px 0 0;color:var(--fg-2);line-height:1.65;font-size:15px}
+/* footer / sticky */
+footer{padding:50px 18px calc(110px + env(safe-area-inset-bottom,0px));text-align:center;color:rgba(255,255,255,.5);font-size:13px}
+footer a{color:var(--fg-2);text-decoration:none;margin:0 8px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,rgba(4,18,12,.95),rgba(4,18,12,.6) 70%,transparent);display:flex;gap:10px;max-width:760px;margin:0 auto;transform:translateY(120%);transition:transform .35s}
+.sticky.on{transform:none}
+.sticky .btn{flex:1;padding:14px}
+@media (min-width:720px){.hero{min-height:92vh}.hcontent{padding-bottom:56px}.ev .name{font-size:19px}.strip{margin:40px 0 0;border-radius:22px;overflow:hidden}}
+@media (max-width:380px){.ev{grid-template-columns:66px 1fr;}.ev .go{grid-column:1/-1;flex-direction:row;justify-content:center}.places{grid-template-columns:1fr}.pl{min-height:220px}}
+@media (prefers-reduced-motion:reduce){.hero video{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <video autoplay muted loop playsinline poster="/euforia/hero-poster.jpg"><source src="/euforia/hero.mp4" type="video/mp4"></video>
+  <div class="fallback"></div><div class="grain"></div>
+  <div class="top"><a href="/"><img src="{{LOGO}}" alt="בְּלִי פִילְטֵרִים"></a><span class="flag"><i style="background:#1fb85a"></i><i style="background:#ffd21f"></i><i style="background:#1e6cff"></i>&nbsp;BRASIL 2027</span></div>
+  <div class="hcontent">
+    <span class="kicker">{{SEASON}}</span>
+    <h1 class="logo">EUFORIA<small>BRAZIL · 2027</small></h1>
+    <p class="dates"><span>{{DATES}}</span> · קרנבל · מורו דה סאו פאולו · איטקרה</p>
+    <p class="sub">7 אירועים, שני חופים, רחבה אחת שלא נגמרת.</p>
+    <div class="ctas">
+      <a class="btn wa" id="waTop" href="https://wa.me/{{PHONE}}?text={{WA_TEXT}}" target="_blank" rel="noopener">{{WA_SVG}}דברו איתנו</a>
+      {{GROUP_BTN}}
+    </div>
+    <div class="scroll">↓ כל התאריכים</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="about">
+    <p class="eyebrow">מה זה אופוריה</p>
+    <h2>עשרה ימים בבאהיה. מהקרנבל ועד הסט האחרון.</h2>
+    <p class="lead">{{INTRO}}</p>
+    <div class="strip"><img src="/euforia/dj.jpg" alt=""><img src="/euforia/crowd.jpg" alt=""><img src="/euforia/nature.jpg" alt=""></div>
+  </section>
+
+  <section id="events">
+    <p class="eyebrow">לוח האירועים</p>
+    <h2>7 לילות. בחרו את שלכם, או את כולם.</h2>
+    <div class="tl">{{EVENTS}}</div>
+  </section>
+
+  <section id="places">
+    <p class="eyebrow">איפה זה קורה</p>
+    <h2>שני מקומות, אווירה אחת.</h2>
+    <div class="places">{{PLACES}}</div>
+  </section>
+
+  <section id="faq">
+    <p class="eyebrow">שאלות ותשובות</p>
+    <h2>לפני שטסים</h2>
+    <div class="faq">{{FAQ}}</div>
+  </section>
+</main>
+
+<footer>
+  <div><a href="/">בְּלִי פִילְטֵרִים</a> · <a href="/chat">דברו איתנו</a> · <a href="https://www.instagram.com/no_filter_il" target="_blank" rel="noopener">אינסטגרם</a></div>
+  <div style="margin-top:10px">Sponsored by DEAL · deal-app.net</div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <a class="btn wa" href="https://wa.me/{{PHONE}}?text={{WA_TEXT}}" target="_blank" rel="noopener">{{WA_SVG}}שאלה? ווטסאפ</a>
+  {{GROUP_BTN}}
+</div>
+<script>
+const st=document.getElementById("sticky"),waTop=document.getElementById("waTop");
+new IntersectionObserver(([e])=>st.classList.toggle("on",!e.isIntersecting),{threshold:0}).observe(waTop);
+</script>
+</body>
+</html>

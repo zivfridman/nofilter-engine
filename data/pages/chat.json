@@ -18,5 +18,6 @@
   "link": "https://zygo.co.il/event/251121142426464595/ZF10a21s3",
   "img": "/posters/new-year-by-the-sea.jpg",
   "emoji": "🎟️"
- }
+ },
+ "template": "landing.template.html"
 }

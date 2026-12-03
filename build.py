@@ -143,24 +143,41 @@ for e in events:
         ld["offers"] = {"@type": "Offer", "url": e["ticket"], "priceCurrency": "ILS", "price": 0 if e.get("free") else (e.get("price") or 0), "availability": "https://schema.org/InStock"}
     write(path, page(title, desc, path, ld=ld, pre={"hash": "#event-" + e["slug"]}, og_type="article", og_image=img_url(e.get("img"))))
 
-# ---- landing page (data/landing.json -> /<path>)
+# ---- extra pages: data/pages/*.json -> /<path>  (template named in the json)
 import urllib.parse
-if (ROOT / "data" / "landing.json").exists():
-    L = json.loads((ROOT / "data" / "landing.json").read_text(encoding="utf-8"))
-    lt = (ROOT / "site" / "landing.template.html").read_text(encoding="utf-8")
-    WA_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.5.7 4.9 2 7L3 29l6.5-2.1a12.6 12.6 0 0 0 6.5 1.8c7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1.2 1.3-3.7-.3-.4a10.4 10.4 0 1 1 9 5.2zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6a9.4 9.4 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5v-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6l-.6-.3z"/></svg>'
-    logo_m = re.search(r'const LOGO="(data:image/png;base64,[^"]+)"', tpl)
-    ev = L["event"]; g = L["group"]
-    rep = {"TITLE": esc(L["title"]), "SUBTITLE": esc(L["subtitle"]), "URL": f"{SITE_URL}/{L['path']}", "OG": SITE_URL + (ev.get("img") or "/og.jpg"),
-           "LOGO": logo_m.group(1) if logo_m else "/logo.png", "PHONE": L["phone"], "PHONE_DISPLAY": L["phone_display"], "WA_TEXT": urllib.parse.quote(L["wa_text"]), "WA_SVG": WA_SVG,
-           "GROUP_LINK": g["link"] or "#", "GROUP_IMG": g.get("img") or "/logo.png", "GROUP_LABEL": esc(g["label"]), "GROUP_SUB": esc(g["sub"]),
-           "EVENT_LINK": ev["link"] or "#", "EVENT_LABEL": esc(ev["label"]), "EVENT_SUB": esc(ev["sub"]), "EVENT_EMOJI": ev.get("emoji", ""),
-           "EVENT_IMG": f'<img src="{ev["img"]}" alt="">' if ev.get("img") else ""}
-    for k, v in rep.items(): lt = lt.replace("{{" + k + "}}", v)
-    write("/" + L["path"], lt)
-    urls_extra = [(f"/{L['path']}", TODAY, "weekly", "0.8")]
-else:
-    urls_extra = []
+WA_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.5.7 4.9 2 7L3 29l6.5-2.1a12.6 12.6 0 0 0 6.5 1.8c7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1.2 1.3-3.7-.3-.4a10.4 10.4 0 1 1 9 5.2zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6a9.4 9.4 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5v-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6l-.6-.3z"/></svg>'
+logo_m = re.search(r'const LOGO="(data:image/png;base64,[^"]+)"', tpl)
+LOGO = logo_m.group(1) if logo_m else "/logo.png"
+urls_extra = []
+if (ROOT / "data" / "euforia").exists(): shutil.copytree(ROOT / "data" / "euforia", dist / "euforia")
+def fill(t, rep):
+    for k, v in rep.items(): t = t.replace("{{" + k + "}}", v)
+    return t
+for pj in sorted((ROOT / "data" / "pages").glob("*.json")):
+    L = json.loads(pj.read_text(encoding="utf-8"))
+    t = (ROOT / "site" / L["template"]).read_text(encoding="utf-8")
+    url = f"{SITE_URL}/{L['path']}"
+    if L["template"].startswith("landing"):
+        ev = L["event"]; g = L["group"]
+        rep = {"TITLE": esc(L["title"]), "SUBTITLE": esc(L["subtitle"]), "URL": url, "OG": SITE_URL + (ev.get("img") or "/og.jpg"), "LOGO": LOGO,
+               "PHONE": L["phone"], "PHONE_DISPLAY": L.get("phone_display", ""), "WA_TEXT": urllib.parse.quote(L["wa_text"]), "WA_SVG": WA_SVG,
+               "GROUP_LINK": g["link"] or "#", "GROUP_IMG": g.get("img") or "/logo.png", "GROUP_LABEL": esc(g["label"]), "GROUP_SUB": esc(g["sub"]),
+               "EVENT_LINK": ev["link"] or "#", "EVENT_LABEL": esc(ev["label"]), "EVENT_SUB": esc(ev["sub"]), "EVENT_EMOJI": ev.get("emoji", ""),
+               "EVENT_IMG": f'<img src="{ev["img"]}" alt="">' if ev.get("img") else ""}
+    else:  # euforia
+        evs = "".join(f'<a class="ev" href="{e["link"]}" target="_blank" rel="noopener"><div class="date"><b>{e["d"]}</b><span>{esc(e["dow"])}</span></div>'
+                      f'<div><div class="name">{esc(e["name"])}</div><div class="meta"><span class="tag{" c" if e["tag"]=="קרנבל" else ""}">{esc(e["tag"])}</span><span>{esc(e["where"])}</span>'
+                      + (f'<span>{esc(e["sub"])}</span>' if e.get("sub") else "") + "</div></div>"
+                      f'<div class="go">{("מ־" + e["price"]) if e.get("price") else "פרטים בקרוב"}<small>לכרטיסים ›</small></div></a>' for e in L["events"])
+        places = "".join(f'<div class="pl"><img src="{p["img"]}" alt=""><b>{esc(p["name"])}</b><p>{esc(p["text"])}</p></div>' for p in L["places"])
+        faq = "".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in L["faq"])
+        gl = L.get("group_link")
+        grp = (f'<a class="btn grp" href="{gl}" target="_blank" rel="noopener">{WA_SVG}הקבוצה הרשמית</a>' if gl else
+               f'<a class="btn grp soon" href="https://wa.me/{L["phone"]}?text={urllib.parse.quote("היי, אשמח להצטרף לקבוצה הרשמית של אופוריה ברזיל 2027")}" target="_blank" rel="noopener"><span>הקבוצה הרשמית<b>בקרוב · כתבו לנו</b></span></a>')
+        rep = {"TITLE": esc(L["title"]), "DESC": esc(L["desc"]), "URL": url, "OG": SITE_URL + "/euforia/hero-poster.jpg", "LOGO": LOGO, "SEASON": esc(L["season"]), "DATES": esc(L["dates"]),
+               "PHONE": L["phone"], "WA_TEXT": urllib.parse.quote(L["wa_text"]), "WA_SVG": WA_SVG, "GROUP_BTN": grp, "INTRO": esc(L["intro"]), "EVENTS": evs, "PLACES": places, "FAQ": faq}
+    write("/" + L["path"], fill(t, rep))
+    urls_extra.append((f"/{L['path']}", TODAY, "weekly", "0.8"))
 
 # ---- static files
 (dist / "_redirects").write_text("/news/*  /index.html  200\n/event/*  /index.html  200\n/dj/*  /index.html  200\n/cat/*  /index.html  200\n")
