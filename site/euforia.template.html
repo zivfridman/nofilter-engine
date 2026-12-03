@@ -39,6 +39,9 @@ h1.logo small{display:block;font-size:.26em;letter-spacing:.42em;font-weight:700
 .dates{margin:16px 0 0;font-size:clamp(17px,4.6vw,22px);font-weight:800}
 .dates span{color:var(--y)}
 .en{direction:ltr;font-family:var(--disp);letter-spacing:.04em}
+h2.en{font-size:clamp(21px,5.6vw,30px);line-height:1.2;text-align:right;letter-spacing:-.01em}
+.eyebrow.en{text-align:right;letter-spacing:.22em}
+.pillar b{font-family:var(--disp);direction:ltr;text-align:right;font-size:13.5px;letter-spacing:.02em}
 .dates.en{font-size:clamp(14px,3.9vw,19px);line-height:1.5}.dates.en span{font-size:1.25em}.sub.en{font-family:var(--font);font-weight:600;letter-spacing:.02em}.scroll.en{font-family:var(--font)}
 .pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px}
 .pillar{padding:16px 14px;border-radius:20px;background:var(--lg-bg);border:1px solid var(--lg-bd);box-shadow:var(--lg-sh)}
@@ -104,6 +107,22 @@ footer a{color:var(--fg-2);text-decoration:none;margin:0 8px}
 @media (min-width:720px){.places{grid-template-columns:repeat(3,1fr)}.pl{min-height:320px}.hero{min-height:92vh}.hcontent{padding-bottom:56px}.ev .name{font-size:19px}.strip{margin:40px 0 0;border-radius:22px;overflow:hidden}}
 @media (max-width:380px){.ev{grid-template-columns:66px 1fr;}.ev .go{grid-column:1/-1;flex-direction:row;justify-content:center}.places{grid-template-columns:1fr}.pl{min-height:220px}}
 @media (prefers-reduced-motion:reduce){.hero video{display:none}}
+
+/* place popup */
+.pl{cursor:pointer}
+.pl .play{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center}
+.pl .play::after{content:"";margin-left:3px;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #fff}
+.pm{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(2,10,7,.6);-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%)}
+.pm.open{display:flex}
+.pm-card{position:relative;width:min(420px,100%);max-height:calc(100svh - 28px);border-radius:30px;overflow:hidden;background:#04120c;border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 40px 100px rgba(0,0,0,.7);animation:pmpop .35s cubic-bezier(.2,.9,.3,1.2);display:flex;flex-direction:column}
+@keyframes pmpop{from{transform:translateY(30px) scale(.95);opacity:0}to{transform:none;opacity:1}}
+.pm-card video{width:100%;aspect-ratio:9/13;object-fit:cover;display:block;background:#000}
+.pm-x{position:absolute;top:12px;left:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.45);color:#fff;font-size:18px;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pm-body{position:relative;padding:18px 18px 20px;margin-top:-70px;background:linear-gradient(to top,#04120c 60%,rgba(4,18,12,0))}
+.pm-body .eyebrow{margin-bottom:4px}
+.pm-body h3{font-family:var(--disp);font-size:24px;margin:0 0 8px;direction:ltr;text-align:right}
+.pm-body p{margin:0;font-size:15.5px;line-height:1.7;color:#fff}
+.pm-body .btn{margin-top:14px;padding:13px}
 </style>
 </head>
 <body>
@@ -126,28 +145,29 @@ footer a{color:var(--fg-2);text-decoration:none;margin:0 8px}
 
 <main class="wrap">
   <section id="about">
-    <p class="eyebrow">מה זה אופוריה</p>
-    <h2>לא עוד הפקה. פסטיבל של פעם בחיים.</h2>
+    <p class="eyebrow en">WHAT IS EUFORIA</p>
+    <h2 class="en">NOT ANOTHER PRODUCTION.<br>A ONCE-IN-A-LIFETIME FESTIVAL.</h2>
     <p class="lead">{{INTRO}}</p>
     <div class="pillars">{{PILLARS}}</div>
     <div class="strip"><img src="/euforia/dj.jpg" alt=""><img src="/euforia/crowd.jpg" alt=""><img src="/euforia/nature.jpg" alt=""></div>
   </section>
 
   <section id="events">
-    <p class="eyebrow">לוח האירועים</p>
-    <h2>7 לילות. בחרו את שלכם, או את כולם.</h2>
+    <p class="eyebrow en">THE DATES</p>
+    <h2 class="en">7 NIGHTS.<br>PICK YOURS, OR ALL OF THEM.</h2>
     <div class="tl">{{EVENTS}}</div>
   </section>
 
   <section id="places">
-    <p class="eyebrow">איפה זה קורה</p>
-    <h2>שלושה מקומות, אווירה אחת.</h2>
+    <p class="eyebrow en">WHERE IT HAPPENS</p>
+    <h2 class="en">3 PLACES. ONE VIBE.</h2>
     <div class="places">{{PLACES}}</div>
+    <div class="pm" id="pm" role="dialog" aria-modal="true"><div class="pm-card"><button class="pm-x" id="pmX" type="button" aria-label="סגירה">✕</button><video id="pmV" muted loop playsinline autoplay></video><div class="pm-body"><p class="eyebrow" id="pmK"></p><h3 id="pmT"></h3><p id="pmP"></p><a class="btn wa" id="pmBtn" href="#events">לאירועים במקום הזה ›</a></div></div></div>
   </section>
 
   <section id="faq">
-    <p class="eyebrow">שאלות ותשובות</p>
-    <h2>לפני שטסים</h2>
+    <p class="eyebrow en">FAQ</p>
+    <h2 class="en">BEFORE WE FLY</h2>
     <div class="faq">{{FAQ}}</div>
   </section>
 </main>
@@ -162,6 +182,7 @@ footer a{color:var(--fg-2);text-decoration:none;margin:0 8px}
   {{GROUP_BTN}}
 </div>
 <script>
+(function(){const pm=document.getElementById("pm"),v=document.getElementById("pmV");const open=el=>{v.src=el.dataset.video;v.poster=el.dataset.img;document.getElementById("pmT").textContent=el.dataset.name;document.getElementById("pmK").textContent=el.dataset.kicker||"";document.getElementById("pmP").textContent=el.dataset.pop;pm.classList.add("open");document.body.style.overflow="hidden";v.play().catch(()=>{});};const close=()=>{pm.classList.remove("open");document.body.style.overflow="";v.pause();v.removeAttribute("src");v.load();};document.querySelectorAll(".pl").forEach(el=>el.addEventListener("click",()=>open(el)));document.getElementById("pmX").onclick=close;document.getElementById("pmBtn").onclick=close;pm.addEventListener("click",e=>{if(e.target===pm)close();});document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});})();
 const st=document.getElementById("sticky"),waTop=document.getElementById("waTop");
 new IntersectionObserver(([e])=>st.classList.toggle("on",!e.isIntersecting),{threshold:0}).observe(waTop);
 </script>

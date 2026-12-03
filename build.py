@@ -169,7 +169,7 @@ for pj in sorted((ROOT / "data" / "pages").glob("*.json")):
                       f'<div><div class="name">{esc(e["name"])}</div><div class="meta"><span class="tag{" c" if e["tag"]=="קרנבל" else ""}">{esc(e["tag"])}</span><span>{esc(e["where"])}</span>'
                       + (f'<span>{esc(e["sub"])}</span>' if e.get("sub") else "") + "</div></div>"
                       f'<div class="go">{("מ־" + e["price"]) if e.get("price") else "פרטים בקרוב"}<small>לכרטיסים ›</small></div></a>' for e in L["events"])
-        places = "".join(f'<div class="pl"><img src="{p["img"]}" alt=""><b>{esc(p["name"])}</b><p>{esc(p["text"])}</p></div>' for p in L["places"])
+        places = "".join(f'<div class="pl" role="button" tabindex="0" data-name="{esc(p["name"])}" data-img="{p["img"]}" data-video="{p.get("video","")}" data-pop="{esc(p.get("pop",""))}" data-kicker="{esc(p.get("kicker","הלוקיישן"))}"><img src="{p["img"]}" alt=""><span class="play" aria-hidden="true"></span><b>{esc(p["name"])}</b><p>{esc(p["text"])}</p></div>' for p in L["places"])
         faq = "".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in L["faq"])
         gl = L.get("group_link")
         grp = (f'<a class="btn grp" href="{gl}" target="_blank" rel="noopener">{WA_SVG}הקבוצה הרשמית</a>' if gl else
