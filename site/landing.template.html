@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{TITLE}} | בְּלִי פִילְטֵרִים</title>
+<meta name="description" content="{{SUBTITLE}}">
+<link rel="canonical" href="{{URL}}">
+<meta property="og:title" content="{{TITLE}} | בְּלִי פִילְטֵרִים">
+<meta property="og:description" content="{{SUBTITLE}}">
+<meta property="og:image" content="{{OG}}">
+<meta property="og:url" content="{{URL}}">
+<meta name="theme-color" content="#000">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap">
+<style>
+:root{--font:Heebo,Arial,"Segoe UI",sans-serif;--fg-2:rgba(255,255,255,.7);--accent:#8e1c06;--accent-hi:#ff5a36;--wa:#25d366;
+--lg-bg:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 45%,rgba(255,255,255,.10));--lg-bd:rgba(255,255,255,.2);--lg-sh:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.06),inset 0 0 18px rgba(255,255,255,.05),0 10px 34px rgba(0,0,0,.45);--lg-blur:blur(22px) saturate(190%)}
+*{box-sizing:border-box}html{background:#000}
+body{margin:0;min-height:100vh;font-family:var(--font);color:#fff;background:#000;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 45% at 50% -5%,rgba(142,28,6,.75),transparent 70%),radial-gradient(40% 30% at 85% 85%,rgba(37,211,102,.16),transparent 70%),radial-gradient(35% 30% at 10% 70%,rgba(255,90,54,.18),transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top,0px)) 18px calc(40px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.brand img{width:92px;height:92px;border-radius:50%;background:#fff;box-shadow:0 10px 36px rgba(0,0,0,.6),0 0 0 4px rgba(255,255,255,.08)}
+.brand .name{font-weight:900;font-size:22px;letter-spacing:-.01em}
+h1{margin:4px 0 0;font-size:clamp(30px,8vw,40px);line-height:1.1;font-weight:900;text-align:center}
+.sub{margin:0;color:var(--fg-2);font-size:16px;line-height:1.55;text-align:center}
+.wa{display:flex;align-items:center;justify-content:center;gap:12px;padding:18px 20px;border-radius:22px;text-decoration:none;color:#06130b;font-weight:900;font-size:19px;background:linear-gradient(135deg,#2ee07a,#1fb85a);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -8px 20px rgba(0,0,0,.18),0 14px 40px rgba(37,211,102,.35);position:relative;overflow:hidden;transition:transform .15s}
+.wa:active{transform:scale(.98)}
+.wa svg{width:30px;height:30px;fill:#06130b;flex:0 0 auto}
+.wa small{display:block;font-weight:600;font-size:13px;opacity:.75}
+.wa::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.4s ease-in-out infinite}
+@keyframes shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.phone{text-align:center;color:var(--fg-2);font-size:14px;margin:-6px 0 0}
+.phone a{color:#fff;text-decoration:none;font-weight:700;direction:ltr;unicode-bidi:isolate}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;border-radius:24px;overflow:hidden;text-decoration:none;color:#fff;background:var(--lg-bg);border:1px solid var(--lg-bd);box-shadow:var(--lg-sh);-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.4)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .fade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.94) 0%,rgba(0,0,0,.8) 38%,rgba(0,0,0,.2) 62%,rgba(0,0,0,0) 85%)}
+.tile .ic{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.4);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.tile .ic svg{width:26px;height:26px;fill:var(--wa)}
+.tile .t{position:relative;padding:14px 14px 16px}
+.tile b{display:block;font-size:16px;line-height:1.25;font-weight:900}
+.tile span{display:block;color:var(--fg-2);font-size:12.5px;margin-top:4px;line-height:1.35}
+.tile .cta{display:inline-block;margin-top:10px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:800;background:#fff;color:#000}
+.tile.group{background:linear-gradient(160deg,rgba(37,211,102,.35),rgba(37,211,102,.06) 60%),var(--lg-bg)}
+.tile.group .bigicon{position:absolute;left:0;right:0;top:34px;display:grid;place-items:center;opacity:.95}
+.tile.group .bigicon svg{width:96px;height:96px;fill:var(--wa);filter:drop-shadow(0 0 18px rgba(37,211,102,.6))}
+.foot{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:6px;font-size:13px}
+.foot a{color:var(--fg-2);text-decoration:none}.foot a:hover{color:#fff}
+.deal{text-align:center;color:rgba(255,255,255,.45);font-size:12px}
+@media (max-width:380px){.tiles{grid-template-columns:1fr}.tile{min-height:200px}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<main class="wrap">
+  <div class="brand"><a href="/"><img src="{{LOGO}}" alt="בְּלִי פִילְטֵרִים"></a></div>
+  <h1>{{TITLE}}</h1>
+  <p class="sub">{{SUBTITLE}}</p>
+  <a class="wa" href="https://wa.me/{{PHONE}}?text={{WA_TEXT}}" target="_blank" rel="noopener">{{WA_SVG}}<span>כתבו לי בווטסאפ<small>עונה מהר, בלי בוטים</small></span></a>
+  <p class="phone">או חייגו: <a href="tel:+{{PHONE}}">{{PHONE_DISPLAY}}</a></p>
+  <div class="tiles">
+    <a class="tile group" href="{{GROUP_LINK}}" target="_blank" rel="noopener"><div class="bigicon">{{WA_SVG}}</div><div class="fade"></div><div class="t"><b>{{GROUP_LABEL}}</b><span>{{GROUP_SUB}}</span><em class="cta" style="font-style:normal">הצטרפו לקבוצה ›</em></div></a>
+    <a class="tile event" href="{{EVENT_LINK}}" target="_blank" rel="noopener">{{EVENT_IMG}}<div class="fade"></div><div class="ic">{{EVENT_EMOJI}}</div><div class="t"><b>{{EVENT_LABEL}}</b><span>{{EVENT_SUB}}</span><em class="cta" style="font-style:normal">לכרטיסים ›</em></div></a>
+  </div>
+  <div class="foot"><a href="/">כל האירועים</a><a href="/news">חדשות ומדריכים</a><a href="https://www.instagram.com/no_filter_il" target="_blank" rel="noopener">אינסטגרם</a></div>
+  <p class="deal">Sponsored by DEAL · deal-app.net</p>
+</main>
+</body>
+</html>

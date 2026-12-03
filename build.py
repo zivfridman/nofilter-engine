@@ -143,13 +143,32 @@ for e in events:
         ld["offers"] = {"@type": "Offer", "url": e["ticket"], "priceCurrency": "ILS", "price": 0 if e.get("free") else (e.get("price") or 0), "availability": "https://schema.org/InStock"}
     write(path, page(title, desc, path, ld=ld, pre={"hash": "#event-" + e["slug"]}, og_type="article", og_image=img_url(e.get("img"))))
 
+# ---- landing page (data/landing.json -> /<path>)
+import urllib.parse
+if (ROOT / "data" / "landing.json").exists():
+    L = json.loads((ROOT / "data" / "landing.json").read_text(encoding="utf-8"))
+    lt = (ROOT / "site" / "landing.template.html").read_text(encoding="utf-8")
+    WA_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.5.7 4.9 2 7L3 29l6.5-2.1a12.6 12.6 0 0 0 6.5 1.8c7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1.2 1.3-3.7-.3-.4a10.4 10.4 0 1 1 9 5.2zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6a9.4 9.4 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5v-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6l-.6-.3z"/></svg>'
+    logo_m = re.search(r'const LOGO="(data:image/png;base64,[^"]+)"', tpl)
+    ev = L["event"]; g = L["group"]
+    rep = {"TITLE": esc(L["title"]), "SUBTITLE": esc(L["subtitle"]), "URL": f"{SITE_URL}/{L['path']}", "OG": SITE_URL + (ev.get("img") or "/og.jpg"),
+           "LOGO": logo_m.group(1) if logo_m else "/logo.png", "PHONE": L["phone"], "PHONE_DISPLAY": L["phone_display"], "WA_TEXT": urllib.parse.quote(L["wa_text"]), "WA_SVG": WA_SVG,
+           "GROUP_LINK": g["link"] or "#", "GROUP_LABEL": esc(g["label"]), "GROUP_SUB": esc(g["sub"]),
+           "EVENT_LINK": ev["link"] or "#", "EVENT_LABEL": esc(ev["label"]), "EVENT_SUB": esc(ev["sub"]), "EVENT_EMOJI": ev.get("emoji", ""),
+           "EVENT_IMG": f'<img src="{ev["img"]}" alt="">' if ev.get("img") else ""}
+    for k, v in rep.items(): lt = lt.replace("{{" + k + "}}", v)
+    write("/" + L["path"], lt)
+    urls_extra = [(f"/{L['path']}", TODAY, "weekly", "0.8")]
+else:
+    urls_extra = []
+
 # ---- static files
 (dist / "_redirects").write_text("/news/*  /index.html  200\n/event/*  /index.html  200\n/dj/*  /index.html  200\n/cat/*  /index.html  200\n")
 (dist / "CNAME").write_text(SITE_URL.split("//")[1] + "\n")
 (dist / ".nojekyll").write_text("")
 (dist / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
 (dist / "404.html").write_text('<!doctype html><html lang="he"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/"></html>')
-urls = [("/", TODAY, "daily", "1.0"), ("/news", TODAY, "daily", "0.8")]
+urls = [("/", TODAY, "daily", "1.0"), ("/news", TODAY, "daily", "0.8")] + urls_extra
 urls += [(f"/news/{a['slug']}", a.get("published", TODAY), "weekly", "0.7") for a in live]
 urls += [(f"/event/{e['slug']}", TODAY, "daily", "0.6") for e in events if e.get("slug")]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \

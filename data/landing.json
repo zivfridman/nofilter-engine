@@ -1,0 +1,21 @@
+{
+ "path": "chat",
+ "phone": "972559621725",
+ "phone_display": "055-962-1725",
+ "title": "דברו איתי לכל שאלה",
+ "subtitle": "מסיבות, כרטיסים, קודים, לאן יוצאים הערב. כותבים לי בווטסאפ ומקבלים תשובה.",
+ "wa_text": "היי, הגעתי מהאתר של בלי פילטרים ויש לי שאלה",
+ "group": {
+  "label": "הקבוצה שלנו בווטסאפ",
+  "sub": "כל המסיבות והקודים ישר לטלפון",
+  "link": "https://chat.whatsapp.com/EBCZ1WUgLwQDB8cdqhBzos",
+  "emoji": "💬"
+ },
+ "event": {
+  "label": "NEW YEAR BY THE SEA",
+  "sub": "סילבסטר 31.12 · מלון על החוף בשרון",
+  "link": "https://zygo.co.il/event/251121142426464595/ZF10a21s3",
+  "img": "/posters/new-year-by-the-sea.jpg",
+  "emoji": "🎟️"
+ }
+}
