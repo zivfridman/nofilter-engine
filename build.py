@@ -174,8 +174,10 @@ for pj in sorted((ROOT / "data" / "pages").glob("*.json")):
         gl = L.get("group_link")
         grp = (f'<a class="btn grp" href="{gl}" target="_blank" rel="noopener">{WA_SVG}הקבוצה הרשמית</a>' if gl else
                f'<a class="btn grp soon" href="https://wa.me/{L["phone"]}?text={urllib.parse.quote("היי, אשמח להצטרף לקבוצה הרשמית של אופוריה ברזיל 2027")}" target="_blank" rel="noopener"><span>הקבוצה הרשמית<b>בקרוב · כתבו לנו</b></span></a>')
-        rep = {"TITLE": esc(L["title"]), "DESC": esc(L["desc"]), "URL": url, "OG": SITE_URL + "/euforia/hero-poster.jpg", "LOGO": LOGO, "SEASON": esc(L["season"]), "DATES": esc(L["dates"]),
-               "PHONE": L["phone"], "WA_TEXT": urllib.parse.quote(L["wa_text"]), "WA_SVG": WA_SVG, "GROUP_BTN": grp, "INTRO": esc(L["intro"]), "EVENTS": evs, "PLACES": places, "FAQ": faq}
+        grp_en = (f'<a class="btn grp en" href="{gl}" target="_blank" rel="noopener">{WA_SVG}Official group</a>' if gl else
+               f'<a class="btn grp soon en" href="https://wa.me/{L["phone"]}?text={urllib.parse.quote("היי, אשמח להצטרף לקבוצה הרשמית של אופוריה ברזיל 2027")}" target="_blank" rel="noopener"><span>Official group<b>SOON · TEXT US</b></span></a>')
+        rep = {"GROUP_BTN_EN": grp_en, "TITLE": esc(L["title"]), "DESC": esc(L["desc"]), "URL": url, "OG": SITE_URL + "/euforia/hero-poster.jpg", "LOGO": LOGO, "SEASON": esc(L["season"]), "DATES": esc(L["dates"]),
+               "PHONE": L["phone"], "WA_TEXT": urllib.parse.quote(L["wa_text"]), "WA_SVG": WA_SVG, "GROUP_BTN": grp, "INTRO": esc(L["intro"]), "PILLARS": "".join(f'<div class="pillar"><b>{esc(x)}</b><span>{esc(y)}</span></div>' for x, y in L.get("pillars", [])), "EVENTS": evs, "PLACES": places, "FAQ": faq}
     write("/" + L["path"], fill(t, rep))
     urls_extra.append((f"/{L['path']}", TODAY, "weekly", "0.8"))
 
