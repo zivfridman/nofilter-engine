@@ -69,10 +69,16 @@ h2{font-size:clamp(28px,7vw,40px);line-height:1.1;margin:0 0 14px;font-weight:90
 /* timeline */
 .tl{display:flex;flex-direction:column;gap:26px;margin-top:22px}
 .grp{display:flex;flex-direction:column;gap:10px}
-.grp-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 4px;border-bottom:1px solid rgba(255,210,31,.35)}
-.grp-h b{direction:ltr;text-align:left}
-.grp-h b{font-size:17px;color:var(--y);letter-spacing:.06em}
-.grp-h span{font-size:13px;color:var(--fg-2)}
+.gb{position:relative;min-height:190px;border-radius:24px;overflow:hidden;background-size:cover;background-position:center;border:1px solid rgba(255,255,255,.2);box-shadow:0 14px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;justify-content:flex-end;padding:14px}
+.gb-fade{position:absolute;inset:0;background:linear-gradient(to top,rgba(4,18,12,.96) 0%,rgba(4,18,12,.7) 45%,rgba(4,18,12,.15) 80%,transparent)}
+.gb-t{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:12px}
+.gb-t b{font-family:var(--disp);font-size:20px;color:#fff;direction:ltr;text-align:left;line-height:1.1;letter-spacing:.02em}
+.gb-sub{font-size:13px;color:var(--y);font-weight:700;text-align:right}
+.gb-btn{position:relative;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding:12px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.35);background:linear-gradient(135deg,rgba(31,184,90,.95),rgba(14,140,70,.95));color:#06130b;font-family:var(--font);font-weight:900;font-size:15px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.gb-btn i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-size:18px;line-height:1;transition:transform .25s}
+.gb-btn[aria-expanded="true"] i{transform:rotate(90deg)}
+.glist{display:flex;flex-direction:column;gap:10px;animation:pmpop .3s ease-out}
+.glist[hidden]{display:none}
 .pm-card video.land{aspect-ratio:16/9}
 .ev{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:22px;background:var(--lg-bg);border:1px solid var(--lg-bd);box-shadow:var(--lg-sh);-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);text-decoration:none;position:relative;overflow:hidden;color:#fff;-webkit-tap-highlight-color:transparent}
 .ev:active{transform:scale(.99)}
@@ -206,6 +212,7 @@ footer a{color:var(--fg-2);text-decoration:none;margin:0 8px}
   {{GROUP_BTN}}
 </div>
 <script>
+document.querySelectorAll(".gb-btn").forEach(bt=>bt.addEventListener("click",()=>{const l=document.getElementById(bt.getAttribute("aria-controls"));const open=l.hasAttribute("hidden");l.toggleAttribute("hidden",!open);bt.setAttribute("aria-expanded",open);if(open)setTimeout(()=>l.scrollIntoView({behavior:"smooth",block:"nearest"}),50);}));
 (function(){const cm=document.getElementById("cm");let seen=0;try{seen=+localStorage.getItem("eu_cm")||0;}catch(_){}const closeCm=()=>{cm.classList.remove("open");document.body.style.overflow="";};document.getElementById("cmX").onclick=closeCm;document.getElementById("cmLater").onclick=closeCm;document.getElementById("cmBtn").addEventListener("click",()=>setTimeout(closeCm,300));cm.addEventListener("click",e=>{if(e.target===cm)closeCm();});if(Date.now()-seen>3*864e5){setTimeout(()=>{if(document.querySelector(".pm.open"))return;cm.classList.add("open");document.body.style.overflow="hidden";try{localStorage.setItem("eu_cm",Date.now());}catch(_){}},30000);}})();
 (function(){const pm=document.getElementById("pm"),v=document.getElementById("pmV");const open=el=>{v.src=el.dataset.video;v.poster=el.dataset.img;v.className=el.dataset.ar==="land"?"land":"";document.getElementById("pmT").textContent=el.dataset.name;document.getElementById("pmK").textContent=el.dataset.kicker||"";document.getElementById("pmP").textContent=el.dataset.pop;const src=document.querySelector(`.pm-list[data-for="${el.dataset.name}"]`);document.getElementById("pmEvs").innerHTML=src?src.outerHTML:"";pm.classList.add("open");document.body.style.overflow="hidden";v.play().catch(()=>{});};const close=()=>{pm.classList.remove("open");document.body.style.overflow="";v.pause();v.removeAttribute("src");v.load();};document.querySelectorAll(".pl").forEach(el=>el.addEventListener("click",()=>open(el)));document.getElementById("pmX").onclick=close;pm.addEventListener("click",e=>{if(e.target===pm)close();});document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});})();
 const st=document.getElementById("sticky"),waTop=document.getElementById("waTop");

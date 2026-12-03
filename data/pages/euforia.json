@@ -157,17 +157,20 @@
   [
    "FLORIANÓPOLIS",
    "פלוריאנופוליס · הקרנבל",
-   "קרנבל"
+   "קרנבל",
+   "/euforia/floripa.jpg"
   ],
   [
    "MORRO DE SÃO PAULO",
    "מורו דה סאו פאולו · האפטר־קרנבל",
-   "מורו"
+   "מורו",
+   "/euforia/morro.jpg"
   ],
   [
    "ITACARÉ",
    "איטקרה · הג׳ונגל",
-   "איטקרה"
+   "איטקרה",
+   "/euforia/itacare.jpg"
   ]
  ],
  "show_prices": false

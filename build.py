@@ -169,10 +169,13 @@ for pj in sorted((ROOT / "data" / "pages").glob("*.json")):
             return (f'<a class="ev" href="{e["link"]}" target="_blank" rel="noopener"><div class="ev-top"><div class="date"><b>{e["d"]}</b><span>{esc(e["dow"])}</span></div><div class="name">{esc(e["name"])}</div></div>'
                     f'<div class="bot"><div class="meta"><span>{esc(e["where"])}</span>' + (f'<span>{esc(e["sub"])}</span>' if e.get("sub") else "") + f'</div><span class="go">כרטיסים ›</span></div></a>')
         evs = ""
-        for gname, gsub, gtag in L.get("groups", []):
+        for gi, (gname, gsub, gtag, gimg) in enumerate(L.get("groups", [])):
             items = [e for e in L["events"] if e["tag"] == gtag]
             if not items: continue
-            evs += f'<div class="grp"><div class="grp-h"><span>{esc(gsub)}</span><b class="en">{esc(gname)}</b></div>' + "".join(ev_html(e) for e in items) + "</div>"
+            n = len(items)
+            evs += (f'<div class="grp"><div class="gb" style="background-image:url({gimg})"><div class="gb-fade"></div><div class="gb-t"><span class="gb-sub">{esc(gsub)}</span><b class="en">{esc(gname)}</b></div>'
+                    f'<button type="button" class="gb-btn" aria-expanded="false" aria-controls="gl{gi}"><span>{"אירוע אחד" if n==1 else f"{n} אירועים"} · לכל התאריכים</span><i>›</i></button></div>'
+                    f'<div class="glist" id="gl{gi}" hidden>' + "".join(ev_html(e) for e in items) + "</div></div>")
         pm_lists = "".join('<div class="pm-list" data-for="%s">%s</div>' % (esc(p["name"]), "".join(f'<a class="pm-ev" href="{e["link"]}" target="_blank" rel="noopener"><span class="d">{e["d"]}</span><span class="n">{esc(e["name"])}</span><span class="p">{(("מ־"+e["price"]+" ›") if e.get("price") else "בקרוב") if L.get("show_prices", True) else "›"}</span></a>' for e in L["events"] if e["tag"]==p.get("tag"))) for p in L["places"])
         places = pm_lists + "".join(f'<div class="pl" role="button" tabindex="0" data-ar="{p.get("ar","port")}" data-name="{esc(p["name"])}" data-img="{p["img"]}" data-video="{p.get("video","")}" data-pop="{esc(p.get("pop",""))}" data-kicker="{esc(p.get("kicker","הלוקיישן"))}"><img src="{p["img"]}" alt=""><span class="play" aria-hidden="true"></span><b>{esc(p["name"])}</b><p>{esc(p["text"])}</p></div>' for p in L["places"])
         faq = "".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in L["faq"])
