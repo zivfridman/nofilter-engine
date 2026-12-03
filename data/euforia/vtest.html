@@ -1,0 +1,13 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>בדיקת וידאו</title>
+<style>body{background:#000;color:#fff;font-family:Heebo,Arial;padding:16px;margin:0}video{width:45%;aspect-ratio:9/16;background:#222;object-fit:cover;border-radius:12px}.row{display:flex;gap:10px}p{font-size:14px;line-height:1.5;white-space:pre-wrap}b{color:#ffd600}</style></head><body>
+<h3>בדיקת ניגון אוטומטי</h3>
+<div class="row"><video id="a" autoplay muted loop playsinline preload="auto"><source src="/euforia/tiny.mp4" type="video/mp4"></video><video id="b" autoplay muted loop playsinline preload="auto"><source src="/euforia/hero.mp4?v=2" type="video/mp4"></video></div>
+<p id="o"></p>
+<script>
+const o=document.getElementById("o");const L=[];const log=s=>{L.push(s);o.textContent=L.slice(-14).join("\n")};
+log("UA: "+navigator.userAgent);
+["a","b"].forEach(id=>{const v=document.getElementById(id);const n=id==="a"?"קטן":"ראשי";
+["loadedmetadata","canplay","playing","pause","stalled","waiting","error","suspend"].forEach(ev=>v.addEventListener(ev,()=>log(n+": "+ev+(v.error?" code="+v.error.code:"")+" rs="+v.readyState+" paused="+v.paused)));
+v.play().then(()=>log(n+": play() OK")).catch(e=>log(n+": play() נחסם — "+e.name));});
+["touchend","click"].forEach(ev=>addEventListener(ev,()=>["a","b"].forEach(id=>document.getElementById(id).play().then(()=>log(id+": play after touch OK")).catch(e=>log(id+": touch play failed "+e.name))),{once:true,passive:true}));
+</script></body></html>
