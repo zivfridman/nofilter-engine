@@ -168,7 +168,7 @@ for pj in sorted((ROOT / "data" / "pages").glob("*.json")):
         def ev_html(e):
             return (f'<a class="ev" href="{e["link"]}" target="_blank" rel="noopener"><div class="date"><b>{e["d"]}</b><span>{esc(e["dow"])}</span></div>'
                     f'<div><div class="name">{esc(e["name"])}</div><div class="meta"><span>{esc(e["where"])}</span>' + (f'<span>{esc(e["sub"])}</span>' if e.get("sub") else "") + "</div></div>"
-                    f'<div class="go">{(("מ־" + e["price"]) if e.get("price") else "פרטים בקרוב") if L.get("show_prices", True) else "לכרטיסים"}<small>{"לכרטיסים ›" if L.get("show_prices", True) else "GO-OUT ›"}</small></div></a>')
+                    f'<div class="go">{(("מ־" + e["price"]) if e.get("price") else "פרטים בקרוב") if L.get("show_prices", True) else "לכרטיסים"}<small>{"לכרטיסים ›" if L.get("show_prices", True) else "›"}</small></div></a>')
         evs = ""
         for gname, gsub, gtag in L.get("groups", []):
             items = [e for e in L["events"] if e["tag"] == gtag]
