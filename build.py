@@ -165,8 +165,11 @@ for pj in sorted((ROOT / "data" / "pages").glob("*.json")):
                "EVENT_LINK": ev["link"] or "#", "EVENT_LABEL": esc(ev["label"]), "EVENT_SUB": esc(ev["sub"]), "EVENT_EMOJI": ev.get("emoji", ""),
                "EVENT_IMG": f'<img src="{ev["img"]}" alt="">' if ev.get("img") else ""}
     else:  # euforia
+        yr = L.get("year", 2027)
+        def iso(e):
+            dd, mm = e["d"].split("."); return f"{yr}-{mm}-{dd}"
         def ev_html(e):
-            return (f'<a class="ev" href="{e["link"]}" target="_blank" rel="noopener"><div class="ev-top"><div class="date"><b>{e["d"]}</b><span>{esc(e["dow"])}</span></div><div class="name">{esc(e["name"])}</div></div>'
+            return (f'<a class="ev" data-date="{iso(e)}" href="{e["link"]}" target="_blank" rel="noopener"><div class="ev-top"><div class="date"><b>{e["d"]}</b><span>{esc(e["dow"])}</span></div><div class="name">{esc(e["name"])}</div></div>'
                     f'<div class="bot"><div class="meta"><span>{esc(e["where"])}</span>' + (f'<span>{esc(e["sub"])}</span>' if e.get("sub") else "") + f'</div><span class="go">כרטיסים ›</span></div></a>')
         evs = ""
         for gi, (gname, gsub, gtag, gimg) in enumerate(L.get("groups", [])):
@@ -174,9 +177,9 @@ for pj in sorted((ROOT / "data" / "pages").glob("*.json")):
             if not items: continue
             n = len(items)
             evs += (f'<div class="grp"><div class="gb" style="background-image:url({gimg})"><div class="gb-fade"></div><div class="gb-t"><span class="gb-sub">{esc(gsub)}</span><b class="en">{esc(gname)}</b></div>'
-                    f'<button type="button" class="gb-btn" aria-expanded="false" aria-controls="gl{gi}"><span>{"אירוע אחד · לפרטים" if n==1 else f"{n} אירועים · לכולם"}</span><i>›</i></button></div>'
+                    f'<button type="button" class="gb-btn" aria-expanded="false" aria-controls="gl{gi}" aria-label="{gname}"><i>⌄</i></button></div>'
                     f'<div class="glist" id="gl{gi}" hidden>' + "".join(ev_html(e) for e in items) + "</div></div>")
-        pm_lists = "".join('<div class="pm-list" data-for="%s">%s</div>' % (esc(p["name"]), "".join(f'<a class="pm-ev" href="{e["link"]}" target="_blank" rel="noopener"><span class="d">{e["d"]}</span><span class="n">{esc(e["name"])}</span><span class="p">{(("מ־"+e["price"]+" ›") if e.get("price") else "בקרוב") if L.get("show_prices", True) else "›"}</span></a>' for e in L["events"] if e["tag"]==p.get("tag"))) for p in L["places"])
+        pm_lists = "".join('<div class="pm-list" data-for="%s">%s</div>' % (esc(p["name"]), "".join(f'<a class="pm-ev" data-date="{iso(e)}" href="{e["link"]}" target="_blank" rel="noopener"><span class="d">{e["d"]}</span><span class="n">{esc(e["name"])}</span><span class="p">{(("מ־"+e["price"]+" ›") if e.get("price") else "בקרוב") if L.get("show_prices", True) else "›"}</span></a>' for e in L["events"] if e["tag"]==p.get("tag"))) for p in L["places"])
         places = pm_lists + "".join(f'<div class="pl" role="button" tabindex="0" data-ar="{p.get("ar","port")}" data-name="{esc(p["name"])}" data-img="{p["img"]}" data-video="{p.get("video","")}" data-pop="{esc(p.get("pop",""))}" data-kicker="{esc(p.get("kicker","הלוקיישן"))}"><img src="{p["img"]}" alt=""><span class="play" aria-hidden="true"></span><b>{esc(p["name"])}</b><p>{esc(p["text"])}</p></div>' for p in L["places"])
         faq = "".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in L["faq"])
         gl = L.get("group_link")
@@ -185,7 +188,7 @@ for pj in sorted((ROOT / "data" / "pages").glob("*.json")):
         grp_en = (f'<a class="btn grp en" href="{gl}" target="_blank" rel="noopener">{WA_SVG}Official group</a>' if gl else
                f'<a class="btn grp soon en" href="https://wa.me/{L["phone"]}?text={urllib.parse.quote("היי, אשמח להצטרף לקבוצה הרשמית של אופוריה ברזיל 2027")}" target="_blank" rel="noopener"><span>Official group<b>SOON · TEXT US</b></span></a>')
         rep = {"GROUP_BTN_EN": grp_en, "TITLE": esc(L["title"]), "DESC": esc(L["desc"]), "URL": url, "OG": SITE_URL + "/euforia/hero-poster.jpg", "LOGO": LOGO, "SEASON": esc(L["season"]), "DATES": esc(L["dates"]),
-               "PHONE": L["phone"], "WA_TEXT": urllib.parse.quote(L["wa_text"]), "WA_SVG": WA_SVG, "GROUP_BTN": grp, "GROUP_URL": gl or f"https://wa.me/{L['phone']}?text={urllib.parse.quote('היי, אשמח להצטרף לקבוצה הרשמית של אופוריה ברזיל 2027')}", "GROUP_SOON_LABEL": "הצטרפו לקבוצה הרשמית" if gl else "כתבו לנו ונצרף אתכם לקבוצה", "INTRO": esc(L["intro"]), "PILLARS": "".join(f'<div class="pillar"><b>{esc(x)}</b><span>{esc(y)}</span></div>' for x, y in L.get("pillars", [])), "EVENTS": evs, "PLACES": places, "FAQ": faq}
+               "PHONE": L["phone"], "WA_TEXT": urllib.parse.quote(L["wa_text"]), "WA_SVG": WA_SVG, "GROUP_BTN": grp, "GROUP_URL": gl or f"https://wa.me/{L['phone']}?text={urllib.parse.quote('היי, אשמח להצטרף לקבוצה הרשמית של אופוריה ברזיל 2027')}", "GROUP_SOON_LABEL": "לקבוצה", "INTRO": esc(L["intro"]), "PILLARS": "".join(f'<div class="pillar"><b>{esc(x)}</b><span>{esc(y)}</span></div>' for x, y in L.get("pillars", [])), "EVENTS": evs, "PLACES": places, "FAQ": faq}
     write("/" + L["path"], fill(t, rep))
     urls_extra.append((f"/{L['path']}", TODAY, "weekly", "0.8"))
 
