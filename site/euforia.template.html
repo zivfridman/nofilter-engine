@@ -160,7 +160,14 @@ footer a{color:var(--fg-2);text-decoration:none;margin:0 8px}
 .spons-mini img{height:18px;width:auto;display:block}
 .pm-spons{display:flex;width:max-content;margin:16px auto 0}
 .spons-top{position:absolute;top:calc(74px + env(safe-area-inset-top,0px));left:0;right:0;display:flex;justify-content:center;z-index:2}
+.spons{display:inline-flex;align-items:center}.spons-mini{display:inline-flex;align-items:center}
 .spons-top img{height:22px;width:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.7)) drop-shadow(0 0 2px rgba(255,255,255,.35))}
+
+.spons,.spons-mini,.spons-top{text-decoration:none;gap:8px;direction:ltr}
+.sb{font-family:var(--font);font-weight:700;font-style:italic;color:#5b1fff;letter-spacing:.01em}
+.spons .sb{font-size:16px}.spons img{height:28px}
+.spons-mini .sb{font-size:12px}.spons-mini img{height:16px}
+.spons-top{align-items:center}.spons-top .sb{font-size:12.5px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.8)}.spons-top img{height:20px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.8))}
 </style>
 </head>
 <body>
@@ -168,7 +175,7 @@ footer a{color:var(--fg-2);text-decoration:none;margin:0 8px}
   <video autoplay muted loop playsinline poster="/euforia/hero-poster.jpg"><source src="/euforia/hero.mp4" type="video/mp4"></video>
   <div class="fallback"></div><div class="grain"></div>
   <div class="top"><a href="/"><img src="{{LOGO}}" alt="בְּלִי פִילְטֵרִים"></a><span class="flag"><i style="background:#1fb85a"></i><i style="background:#ffd21f"></i><i style="background:#1e6cff"></i>&nbsp;BRASIL 2027</span></div>
-  <a class="spons-top" href="https://deal-app.net" target="_blank" rel="noopener"><img src="/euforia/sponsored-by-deal.png" alt="Sponsored by DEAL"></a>
+  <a class="spons-top" href="https://deal-app.net" target="_blank" rel="noopener"><span class="sb">Sponsored by</span><img src="/euforia/deal.png" alt="DEAL"></a>
   <div class="hcontent">
     <span class="kicker">4TH SEASON · BRAZIL</span>
     <h1 class="logo">EUFORIA<small>BRAZIL · 2027</small></h1>
@@ -200,7 +207,7 @@ footer a{color:var(--fg-2);text-decoration:none;margin:0 8px}
     <p class="eyebrow en">WHERE IT HAPPENS</p>
     <h2 class="en">3 PLACES. ONE WAY.</h2>
     <div class="places">{{PLACES}}</div>
-    <div class="pm" id="pm" role="dialog" aria-modal="true"><div class="pm-card"><button class="pm-x" id="pmX" type="button" aria-label="סגירה">✕</button><video id="pmV" muted loop playsinline autoplay></video><div class="pm-body"><p class="eyebrow" id="pmK"></p><h3 id="pmT"></h3><p id="pmP"></p><div id="pmEvs"></div><a class="spons-mini pm-spons" href="https://deal-app.net" target="_blank" rel="noopener"><img src="/euforia/sponsored-by-deal.png" alt="Sponsored by DEAL"></a></div></div></div>
+    <div class="pm" id="pm" role="dialog" aria-modal="true"><div class="pm-card"><button class="pm-x" id="pmX" type="button" aria-label="סגירה">✕</button><video id="pmV" muted loop playsinline autoplay></video><div class="pm-body"><p class="eyebrow" id="pmK"></p><h3 id="pmT"></h3><p id="pmP"></p><div id="pmEvs"></div><a class="spons-mini pm-spons" href="https://deal-app.net" target="_blank" rel="noopener"><span class="sb">Sponsored by</span><img src="/euforia/deal.png" alt="DEAL"></a></div></div></div>
   </section>
 
   <section id="faq">
@@ -212,7 +219,7 @@ footer a{color:var(--fg-2);text-decoration:none;margin:0 8px}
 
 <footer>
   <div><a href="/">בְּלִי פִילְטֵרִים</a> · <a href="/chat">דברו איתנו</a> · <a href="https://www.instagram.com/no_filter_il" target="_blank" rel="noopener">אינסטגרם</a></div>
-  <a class="spons" href="https://deal-app.net" target="_blank" rel="noopener"><img src="/euforia/sponsored-by-deal.png" alt="Sponsored by DEAL"></a>
+  <a class="spons" href="https://deal-app.net" target="_blank" rel="noopener"><span class="sb">Sponsored by</span><img src="/euforia/deal.png" alt="DEAL"></a>
 </footer>
 
 <div class="cm" id="cm" role="dialog" aria-modal="true"><div class="cm-card"><button class="cm-x" id="cmX" type="button" aria-label="סגירה">✕</button><div class="cm-ic">{{WA_SVG}}</div><h3>JOIN THE EUFORIA FAMILY</h3><p>הקבוצה הרשמית של הקהילה: עדכונים ראשונים, קודי הנחה, התארגנויות לנסיעה וכל מה שקורה לפני שזה יוצא החוצה.</p><a class="btn wa" id="cmBtn" href="{{GROUP_URL}}" target="_blank" rel="noopener">{{WA_SVG}}<span>{{GROUP_SOON_LABEL}}</span></a><button class="later" id="cmLater" type="button">לא עכשיו</button></div></div>
