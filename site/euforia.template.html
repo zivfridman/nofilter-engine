@@ -24,8 +24,8 @@ img{display:block}
 a{color:inherit}
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate}
-.hero video,.hero video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none;opacity:0}
-.hero .fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none;opacity:0}
+.hero video,.hero .fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .hero .fallback{background:#04120c url(/euforia/hero-poster.jpg?v=2) center/cover no-repeat;z-index:-3}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#04120c 0%,rgba(4,18,12,.75) 28%,rgba(4,18,12,.15) 60%,rgba(4,18,12,.35) 100%)}
 .hero .grain{position:absolute;inset:0;z-index:-1;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
