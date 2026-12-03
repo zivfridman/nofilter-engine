@@ -165,11 +165,16 @@ for pj in sorted((ROOT / "data" / "pages").glob("*.json")):
                "EVENT_LINK": ev["link"] or "#", "EVENT_LABEL": esc(ev["label"]), "EVENT_SUB": esc(ev["sub"]), "EVENT_EMOJI": ev.get("emoji", ""),
                "EVENT_IMG": f'<img src="{ev["img"]}" alt="">' if ev.get("img") else ""}
     else:  # euforia
-        evs = "".join(f'<a class="ev" href="{e["link"]}" target="_blank" rel="noopener"><div class="date"><b>{e["d"]}</b><span>{esc(e["dow"])}</span></div>'
-                      f'<div><div class="name">{esc(e["name"])}</div><div class="meta"><span class="tag{" c" if e["tag"]=="קרנבל" else ""}">{esc(e["tag"])}</span><span>{esc(e["where"])}</span>'
-                      + (f'<span>{esc(e["sub"])}</span>' if e.get("sub") else "") + "</div></div>"
-                      f'<div class="go">{("מ־" + e["price"]) if e.get("price") else "פרטים בקרוב"}<small>לכרטיסים ›</small></div></a>' for e in L["events"])
-        places = "".join(f'<div class="pl" role="button" tabindex="0" data-name="{esc(p["name"])}" data-img="{p["img"]}" data-video="{p.get("video","")}" data-pop="{esc(p.get("pop",""))}" data-kicker="{esc(p.get("kicker","הלוקיישן"))}"><img src="{p["img"]}" alt=""><span class="play" aria-hidden="true"></span><b>{esc(p["name"])}</b><p>{esc(p["text"])}</p></div>' for p in L["places"])
+        def ev_html(e):
+            return (f'<a class="ev" href="{e["link"]}" target="_blank" rel="noopener"><div class="date"><b>{e["d"]}</b><span>{esc(e["dow"])}</span></div>'
+                    f'<div><div class="name">{esc(e["name"])}</div><div class="meta"><span>{esc(e["where"])}</span>' + (f'<span>{esc(e["sub"])}</span>' if e.get("sub") else "") + "</div></div>"
+                    f'<div class="go">{("מ־" + e["price"]) if e.get("price") else "פרטים בקרוב"}<small>לכרטיסים ›</small></div></a>')
+        evs = ""
+        for gname, gsub, gtag in L.get("groups", []):
+            items = [e for e in L["events"] if e["tag"] == gtag]
+            if not items: continue
+            evs += f'<div class="grp"><div class="grp-h"><b class="en">{esc(gname)}</b><span>{esc(gsub)}</span></div>' + "".join(ev_html(e) for e in items) + "</div>"
+        places = "".join(f'<div class="pl" role="button" tabindex="0" data-ar="{p.get("ar","port")}" data-name="{esc(p["name"])}" data-img="{p["img"]}" data-video="{p.get("video","")}" data-pop="{esc(p.get("pop",""))}" data-kicker="{esc(p.get("kicker","הלוקיישן"))}"><img src="{p["img"]}" alt=""><span class="play" aria-hidden="true"></span><b>{esc(p["name"])}</b><p>{esc(p["text"])}</p></div>' for p in L["places"])
         faq = "".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in L["faq"])
         gl = L.get("group_link")
         grp = (f'<a class="btn grp" href="{gl}" target="_blank" rel="noopener">{WA_SVG}הקבוצה הרשמית</a>' if gl else

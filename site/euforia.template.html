@@ -67,7 +67,12 @@ section{padding:54px 0 10px}
 h2{font-size:clamp(28px,7vw,40px);line-height:1.1;margin:0 0 14px;font-weight:900}
 .lead{font-size:17px;line-height:1.75;color:var(--fg-2);margin:0}
 /* timeline */
-.tl{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.tl{display:flex;flex-direction:column;gap:26px;margin-top:22px}
+.grp{display:flex;flex-direction:column;gap:10px}
+.grp-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 4px;border-bottom:1px solid rgba(255,210,31,.35)}
+.grp-h b{font-size:17px;color:var(--y);letter-spacing:.06em}
+.grp-h span{font-size:13px;color:var(--fg-2)}
+.pm-card video.land{aspect-ratio:16/9}
 .ev{display:grid;grid-template-columns:78px 1fr auto;gap:14px;align-items:center;padding:14px;border-radius:22px;background:var(--lg-bg);border:1px solid var(--lg-bd);box-shadow:var(--lg-sh);-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);text-decoration:none;position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
 .ev:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.4)}
 .ev::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,210,31,0) 60%,rgba(255,210,31,.08));pointer-events:none}
@@ -155,7 +160,7 @@ footer a{color:var(--fg-2);text-decoration:none;margin:0 8px}
 
   <section id="events">
     <p class="eyebrow en">THE DATES</p>
-    <h2 class="en">7 NIGHTS. PICK YOURS.<small>OR ALL OF THEM.</small></h2>
+    <h2 class="en">3 PLACES. 7 NIGHTS.<small>PICK YOURS, OR ALL OF THEM.</small></h2>
     <div class="tl">{{EVENTS}}</div>
   </section>
 
@@ -183,7 +188,7 @@ footer a{color:var(--fg-2);text-decoration:none;margin:0 8px}
   {{GROUP_BTN}}
 </div>
 <script>
-(function(){const pm=document.getElementById("pm"),v=document.getElementById("pmV");const open=el=>{v.src=el.dataset.video;v.poster=el.dataset.img;document.getElementById("pmT").textContent=el.dataset.name;document.getElementById("pmK").textContent=el.dataset.kicker||"";document.getElementById("pmP").textContent=el.dataset.pop;pm.classList.add("open");document.body.style.overflow="hidden";v.play().catch(()=>{});};const close=()=>{pm.classList.remove("open");document.body.style.overflow="";v.pause();v.removeAttribute("src");v.load();};document.querySelectorAll(".pl").forEach(el=>el.addEventListener("click",()=>open(el)));document.getElementById("pmX").onclick=close;document.getElementById("pmBtn").onclick=close;pm.addEventListener("click",e=>{if(e.target===pm)close();});document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});})();
+(function(){const pm=document.getElementById("pm"),v=document.getElementById("pmV");const open=el=>{v.src=el.dataset.video;v.poster=el.dataset.img;v.className=el.dataset.ar==="land"?"land":"";document.getElementById("pmT").textContent=el.dataset.name;document.getElementById("pmK").textContent=el.dataset.kicker||"";document.getElementById("pmP").textContent=el.dataset.pop;pm.classList.add("open");document.body.style.overflow="hidden";v.play().catch(()=>{});};const close=()=>{pm.classList.remove("open");document.body.style.overflow="";v.pause();v.removeAttribute("src");v.load();};document.querySelectorAll(".pl").forEach(el=>el.addEventListener("click",()=>open(el)));document.getElementById("pmX").onclick=close;document.getElementById("pmBtn").onclick=close;pm.addEventListener("click",e=>{if(e.target===pm)close();});document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});})();
 const st=document.getElementById("sticky"),waTop=document.getElementById("waTop");
 new IntersectionObserver(([e])=>st.classList.toggle("on",!e.isIntersecting),{threshold:0}).observe(waTop);
 </script>
