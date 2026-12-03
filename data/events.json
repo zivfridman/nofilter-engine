@@ -72,5 +72,122 @@
   "img": "P:jungle-speed-1-year-anniversary-12-10",
   "slug": "jungle-speed-1-year-anniversary-12-10",
   "desc": "ג׳ונגל ספיד חוגגים שנה להפקה במסיבת טבע שנמשכת מליל חמישי 10.12 ועד שעות אחר הצהריים של יום שישי. הקו טראנס ברחבת טבע, עם הקהילה שהתגבשה סביב ההפקה בשנה האחרונה והקפדה על פרטי ההפקה. כרטיסים מ-170 שקלים והכניסה מגיל 21. המיקום סודי ונשלח לרוכשים, אז תתארגנו על ציוד ללילה בחוץ: שכבה חמה, אוהל או שק שינה ומים."
+ },
+ {
+  "slug": "hanu-christmas-12-04",
+  "name": "חנוכריסמס: HANU-CHRISTMAS",
+  "date": "2026-12-04",
+  "tags": [
+   "main",
+   "openbar",
+   "weekend"
+  ],
+  "bg": "#1a0f2e",
+  "pick": false,
+  "venue": "מיקום סודי",
+  "city": "מרכז",
+  "address": "המיקום נשלח ב־SMS כשעה לפני",
+  "lineup": [
+   "RAUFMAN (LIVE)",
+   "IDO & RAUL",
+   "RAFAELI",
+   "DORON B2B ROM"
+  ],
+  "price": 132,
+  "free": false,
+  "start": "20:00",
+  "end": "02:00",
+  "age": 18,
+  "ticket": "https://zygo.co.il/event/571147176572935379/ZF10a21s3",
+  "src": "https://zygo.co.il/event/571147176572935379/ZF10a21s3",
+  "img": "/posters/hanu-christmas-12-04.jpg",
+  "desc": "חנוכה וכריסמס במסיבה אחת באוויר הפתוח: סביבונים, סופגניות, אורות ועץ מקושט, זיקוקים, מוזיקה מכל הסוגים ואלכוהול חופשי לאורך כל הלילה. ליינאפ: RAUFMAN בסט לייב, IDO & RAUL, RAFAELI ו־DORON B2B ROM. שישי 4.12, 20:00 עד השעות הקטנות. גיל 18+ עם תעודה מזהה פיזית. המיקום המדויק נשלח ב־SMS כשעה לפני האירוע. כרטיסים מ־₪132."
+ },
+ {
+  "slug": "dibur-festival-vegas-12-31",
+  "name": "DIBUR FESTIVAL: Vegas Edition",
+  "date": "2026-12-31",
+  "tags": [
+   "main",
+   "openbar",
+   "weekend"
+  ],
+  "bg": "#0b1a3a",
+  "pick": false,
+  "venue": "מיקום סודי",
+  "city": "השרון",
+  "address": "המיקום המדויק נשלח ביום האירוע",
+  "lineup": [
+   "YUVAL SHALOM B2B ITAMAR",
+   "ADIR COHEN B2B ROY",
+   "OR LEVI B2B NOAM",
+   "BARAK MIZRAHI B2B GUY",
+   "ELIYA PERETZ B2B TOM"
+  ],
+  "price": 150,
+  "free": false,
+  "start": "22:30",
+  "end": "",
+  "age": 18,
+  "ticket": "https://zygo.co.il/event/141186078482459539/ZF10a21s3",
+  "src": "https://zygo.co.il/event/141186078482459539/ZF10a21s3",
+  "img": "/posters/dibur-festival-vegas-12-31.jpg",
+  "desc": "החטא האחרון של השנה: סילבסטר בסגנון לאס וגאס בשרון. שטיח אדום בכניסה, אלכוהול חופשי לאורך כל האירוע, מופע פירוטכניקה, במה ראשית של 5 מטר, נגני דרבוקה חיים, עמדת קעקועים ופוטו בוט. חמישי 31.12 מ־22:30. קוד לבוש: יוקרה בלבד. גיל 18+ עם תעודה מזהה פיזית, המיקום המדויק נשלח ביום האירוע. כרטיסים מ־₪150."
+ },
+ {
+  "slug": "silvester-bamoshav-12-31",
+  "name": "סילבסטר במושב",
+  "date": "2026-12-31",
+  "tags": [
+   "main",
+   "openbar",
+   "weekend"
+  ],
+  "bg": "#0e2b1e",
+  "pick": false,
+  "venue": "מושב במרכז",
+  "city": "מרכז",
+  "address": "המיקום המדויק נשלח לרוכשים",
+  "lineup": [
+   "ADRIAN FOX",
+   "LIOR KATZ",
+   "ORIN B2B SAGI",
+   "VANILLA SKY (HOUSE SET)",
+   "MOR AVIV (LIVE)"
+  ],
+  "price": 134,
+  "free": false,
+  "start": "21:00",
+  "end": "03:00",
+  "age": 18,
+  "ticket": "https://zygo.co.il/event/061170107725240084/ZF10a21s3",
+  "src": "https://zygo.co.il/event/061170107725240084/ZF10a21s3",
+  "img": "/posters/silvester-bamoshav-12-31.jpg",
+  "desc": "סילבסטר בתוצרת כחול לבן: ערב במושב, רחוק מהעיר, עם בר חופשי, עמדות אוכל, נגיעה ים־תיכונית של בוזוקי וגיטרה בלייב, וליינאפ של ADRIAN FOX, LIOR KATZ, ORIN B2B SAGI, VANILLA SKY ו־MOR AVIV. חמישי 31.12 מ־21:00 עד 03:00. גיל 18+. כרטיסים מ־₪134."
+ },
+ {
+  "slug": "new-year-by-the-sea-12-31",
+  "name": "NEW YEAR BY THE SEA",
+  "date": "2026-12-31",
+  "tags": [
+   "main",
+   "beach",
+   "weekend"
+  ],
+  "bg": "#0a1f3d",
+  "pick": false,
+  "venue": "מלון על החוף",
+  "city": "השרון",
+  "address": "מלון יוקרה על חוף הים בשרון, צמוד לשמורת טבע",
+  "lineup": [],
+  "price": 149,
+  "free": false,
+  "start": "22:00",
+  "end": "04:00",
+  "age": 18,
+  "ticket": "https://zygo.co.il/event/251121142426464595/ZF10a21s3",
+  "src": "https://zygo.co.il/event/251121142426464595/ZF10a21s3",
+  "img": "/posters/new-year-by-the-sea.jpg",
+  "desc": "סילבסטר במלון יוקרה על חוף הים בשרון, צמוד לשמורת טבע. סגרנו את כל המלון לסילבסטר. שערים ב־22:00 עם מוזיקה, אוכל ופינות ישיבה, ספירה לאחור משותפת מול הים ב־00:00, ומ־01:00 הרחבה עולה עם מיינסטרים, פופ ואלקטרוני עד 04:00. אפשר גם להזמין חדר במלון ולהישאר לישון. חמישי 31.12. כניסה עם תעודה מזהה פיזית. כרטיסים מ־₪149."
  }
 ]
