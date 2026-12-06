@@ -111,7 +111,7 @@ h2{font-size:clamp(28px,7vw,40px);line-height:1.1;margin:0 0 14px;font-weight:90
 .cm-card .later{margin-top:10px;background:none;border:0;color:var(--fg-2);font-size:13px;text-decoration:underline;cursor:pointer}
 /* places */
 .places{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
-.pl{position:relative;min-height:230px;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;border:1px solid rgba(255,255,255,.18)}
+.pl{position:relative;min-height:300px;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;border:1px solid rgba(255,255,255,.18)}
 .pl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .pl:hover img{transform:scale(1.05)}
 .pl::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(4,18,12,.97) 0%,rgba(4,18,12,.75) 40%,rgba(4,18,12,.15) 75%,transparent)}
@@ -139,8 +139,16 @@ footer a{color:var(--fg-2);text-decoration:none;margin:0 8px}
 
 /* place popup */
 .pl{cursor:pointer}
-.pl .play{position:absolute;top:12px;right:12px;z-index:2;width:42px;height:42px;border-radius:50%;background:var(--y);border:1px solid rgba(255,255,255,.5);box-shadow:0 6px 18px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center}
-.pl .play::after{content:"";width:22px;height:22px;background:#1a1200;-webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5V7zm11 0h-1.5v1.5H14V7zm0 3.2h-1.5v1.6H14v-1.6zm0 3.3h-1.5V15H14v-1.5zm0 3.3h-1.5V19H14v-2.2z"/></svg>') center/contain no-repeat;mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5V7zm11 0h-1.5v1.5H14V7zm0 3.2h-1.5v1.6H14v-1.6zm0 3.3h-1.5V15H14v-1.5zm0 3.3h-1.5V19H14v-2.2z"/></svg>') center/contain no-repeat}
+.pl .play{position:absolute;top:32%;left:50%;z-index:2;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--y);box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 6px rgba(255,210,31,.25);display:grid;place-items:center;animation:plfloat 2.6s ease-in-out infinite;transition:transform .25s}
+.pl .play::before,.pl .play i{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--y);animation:plring 2s ease-out infinite;pointer-events:none}
+.pl .play i{animation-delay:1s}
+.pl .play::after{content:"";width:0;height:0;margin-left:6px;border-style:solid;border-width:15px 0 15px 25px;border-color:transparent transparent transparent #1a1200}
+.pl .play em{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-family:var(--disp);font-weight:800;font-size:11px;letter-spacing:.18em;color:#fff;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25);padding:5px 10px;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);direction:ltr}
+.pl .play{animation-delay:calc(var(--i,0)*.4s)}
+.pl:hover .play,.pl:active .play{transform:scale(1.12)}
+@keyframes plfloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes plring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pl .play,.pl .play::before,.pl .play i{animation:none}}
 .pm{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(2,10,7,.6);-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%)}
 .pm.open{display:flex}
 .pm-card{position:relative;width:min(420px,100%);max-height:calc(100svh - 28px);border-radius:30px;overflow:hidden auto;scrollbar-width:none;background:#04120c;border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 40px 100px rgba(0,0,0,.7);animation:pmpop .35s cubic-bezier(.2,.9,.3,1.2);display:flex;flex-direction:column}
@@ -195,6 +203,12 @@ footer a{color:var(--fg-2);text-decoration:none;margin:0 8px}
 </header>
 
 <main class="wrap">
+  <section id="places">
+    <p class="eyebrow en">WHERE IT HAPPENS</p>
+    <h2 class="en">3 PLACES. ONE WAY.</h2>
+    <div class="places">{{PLACES}}</div>
+    <div class="pm" id="pm" role="dialog" aria-modal="true"><div class="pm-card"><button class="pm-x" id="pmX" type="button" aria-label="סגירה">✕</button><video id="pmV" muted loop playsinline autoplay></video><div class="pm-body"><p class="eyebrow" id="pmK"></p><h3 id="pmT"></h3><p id="pmP"></p><div id="pmEvs"></div><a class="spons-mini pm-spons" href="https://deal-app.net" target="_blank" rel="noopener"><span class="sb">Sponsored by</span><img src="/euforia/deal.png" alt="DEAL"></a></div></div></div>
+  </section>
   <section id="about">
     <p class="eyebrow en">WHAT IS EUFORIA</p>
     <h2 class="en">NOT ANOTHER PRODUCTION.<br>A ONCE-IN-A-LIFETIME FESTIVAL.</h2>
@@ -209,12 +223,6 @@ footer a{color:var(--fg-2);text-decoration:none;margin:0 8px}
     <div class="tl">{{EVENTS}}</div>
   </section>
 
-  <section id="places">
-    <p class="eyebrow en">WHERE IT HAPPENS</p>
-    <h2 class="en">3 PLACES. ONE WAY.</h2>
-    <div class="places">{{PLACES}}</div>
-    <div class="pm" id="pm" role="dialog" aria-modal="true"><div class="pm-card"><button class="pm-x" id="pmX" type="button" aria-label="סגירה">✕</button><video id="pmV" muted loop playsinline autoplay></video><div class="pm-body"><p class="eyebrow" id="pmK"></p><h3 id="pmT"></h3><p id="pmP"></p><div id="pmEvs"></div><a class="spons-mini pm-spons" href="https://deal-app.net" target="_blank" rel="noopener"><span class="sb">Sponsored by</span><img src="/euforia/deal.png" alt="DEAL"></a></div></div></div>
-  </section>
 
   <section id="faq">
     <p class="eyebrow en">FAQ</p>
