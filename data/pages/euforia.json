@@ -18,7 +18,9 @@
    "where": "Florianópolis",
    "price": "",
    "link": "https://go-out.co/event/1785351157066?ref=a39g0g03g9",
-   "tag": "קרנבל"
+   "tag": "קרנבל",
+   "img": "https://images.go-out.co/events/6a6a4be446fe7f9de6a6e5071785351142096_coverImage.jpg",
+   "img_alt": "https://images.go-out.co/events/6a6a4be446fe7f9de6a6e5071785351142096_whatsappImage.jpg"
   },
   {
    "d": "14.02",
@@ -28,7 +30,9 @@
    "where": "Morro de São Paulo",
    "price": "R$220",
    "link": "https://go-out.co/event/1796301644736?ref=a39g0g03g9",
-   "tag": "מורו"
+   "tag": "מורו",
+   "img": "https://images.go-out.co/events/6b116310fccfe4f57a92b51f1796732798359_coverImage.jpg",
+   "img_alt": "https://images.go-out.co/events/6b116310fccfe4f57a92b51f1796732798359_whatsappImage.jpg"
   },
   {
    "d": "15.02",
@@ -38,7 +42,9 @@
    "where": "Itacaré",
    "price": "R$190",
    "link": "https://go-out.co/event/1796302277546?ref=a39g0g03g9",
-   "tag": "איטקרה"
+   "tag": "איטקרה",
+   "img": "https://images.go-out.co/events/6b1165affccfe4f57a92f5511796317397283_coverImage.jpg",
+   "img_alt": "https://images.go-out.co/events/6b1165affccfe4f57a92f5511796317397283_whatsappImage.jpg"
   },
   {
    "d": "18.02",
@@ -48,7 +54,9 @@
    "where": "Itacaré",
    "price": "R$190",
    "link": "https://go-out.co/event/1796302993289?ref=a39g0g03g9",
-   "tag": "איטקרה"
+   "tag": "איטקרה",
+   "img": "https://images.go-out.co/events/6b116856fccfe4f57a9321a11796317436561_coverImage.jpg",
+   "img_alt": "https://images.go-out.co/events/6b116856fccfe4f57a9321a11796317436561_whatsappImage.jpg"
   },
   {
    "d": "20.02",
@@ -58,7 +66,9 @@
    "where": "Morro de São Paulo",
    "price": "R$220",
    "link": "https://go-out.co/event/1796303609883?ref=a39g0g03g9",
-   "tag": "מורו"
+   "tag": "מורו",
+   "img": "https://images.go-out.co/events/6b116aadfccfe4f57a9352031796317461625_coverImage.jpg",
+   "img_alt": "https://images.go-out.co/events/6b116aadfccfe4f57a9352031796317461625_whatsappImage.jpg"
   },
   {
    "d": "21.02",
@@ -68,7 +78,9 @@
    "where": "Itacaré",
    "price": "R$190",
    "link": "https://go-out.co/event/1796304334923?ref=a39g0g03g9",
-   "tag": "איטקרה"
+   "tag": "איטקרה",
+   "img": "https://images.go-out.co/events/6b116da9fccfe4f57a9379c41796304334923_coverImage.jpg",
+   "img_alt": "https://images.go-out.co/events/6b116da9fccfe4f57a9379c41796304334923_whatsappImage.jpg"
   },
   {
    "d": "24.02",
@@ -78,7 +90,9 @@
    "where": "Itacaré",
    "price": "R$150",
    "link": "https://go-out.co/event/1796305142345?ref=a39g0g03g9",
-   "tag": "איטקרה"
+   "tag": "איטקרה",
+   "img": "https://images.go-out.co/events/6b1170cdfccfe4f57a93aca01796305142346_coverImage.jpg",
+   "img_alt": "https://images.go-out.co/events/6b1170cdfccfe4f57a93aca01796305142346_whatsappImage.jpg"
   }
  ],
  "places": [
