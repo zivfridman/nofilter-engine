@@ -157,7 +157,10 @@ for pj in sorted((ROOT / "data" / "pages").glob("*.json")):
     L = json.loads(pj.read_text(encoding="utf-8"))
     t = (ROOT / "site" / L["template"]).read_text(encoding="utf-8")
     url = f"{SITE_URL}/{L['path']}"
-    if L["template"].startswith("landing"):
+    if L["template"].startswith("villas"):  # standalone ad landing page (no links to the main site)
+        rep = {"TITLE": esc(L["title"]), "DESC": esc(L["desc"]), "URL": url, "OG": SITE_URL + L.get("og", "/og.jpg"), "LOGO": LOGO,
+               "GROUP_LINK": L["group_link"], "WA_SVG": WA_SVG, "MEMBERS": esc(L.get("members", ""))}
+    elif L["template"].startswith("landing"):
         ev = L["event"]; g = L["group"]
         rep = {"TITLE": esc(L["title"]), "SUBTITLE": esc(L["subtitle"]), "URL": url, "OG": SITE_URL + (ev.get("img") or "/og.jpg"), "LOGO": LOGO,
                "PHONE": L["phone"], "PHONE_DISPLAY": L.get("phone_display", ""), "WA_TEXT": urllib.parse.quote(L["wa_text"]), "WA_SVG": WA_SVG,
@@ -190,7 +193,7 @@ for pj in sorted((ROOT / "data" / "pages").glob("*.json")):
         rep = {"GROUP_BTN_EN": grp_en, "TITLE": esc(L["title"]), "DESC": esc(L["desc"]), "URL": url, "OG": SITE_URL + "/euforia/hero-poster.jpg", "LOGO": LOGO, "SEASON": esc(L["season"]), "DATES": esc(L["dates"]),
                "PHONE": L["phone"], "WA_TEXT": urllib.parse.quote(L["wa_text"]), "WA_SVG": WA_SVG, "GROUP_BTN": grp, "GROUP_URL": gl or f"https://wa.me/{L['phone']}?text={urllib.parse.quote('היי, אשמח להצטרף לקבוצה הרשמית של אופוריה ברזיל 2027')}", "GROUP_SOON_LABEL": "לקבוצה", "INTRO": esc(L["intro"]), "PILLARS": "".join(f'<div class="pillar"><b>{esc(x)}</b><span>{esc(y)}</span></div>' for x, y in L.get("pillars", [])), "EVENTS": evs, "PLACES": places, "FAQ": faq}
     write("/" + L["path"], fill(t, rep))
-    urls_extra.append((f"/{L['path']}", TODAY, "weekly", "0.8"))
+    if L.get("sitemap", True): urls_extra.append((f"/{L['path']}", TODAY, "weekly", "0.8"))
 
 # ---- static files
 (dist / "_redirects").write_text("/news/*  /index.html  200\n/event/*  /index.html  200\n/dj/*  /index.html  200\n/cat/*  /index.html  200\n")

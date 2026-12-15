@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{TITLE}} | בְּלִי פִילְטֵרִים</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="{{URL}}">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:image" content="{{OG}}">
+<meta property="og:url" content="{{URL}}">
+<meta name="theme-color" content="#0b0604">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Unbounded:wght@700;900&display=swap">
+<style>
+:root{--font:Heebo,Arial,sans-serif;--disp:Unbounded,Heebo,sans-serif;--fg:#fff;--fg-2:rgba(255,255,255,.74);--acc:#ff5a36;--acc2:#8e1c06;--sun:#ffb23d;--wa:#25d366;--bg:#0b0604;
+--lg-bg:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 45%,rgba(255,255,255,.10));--lg-bd:rgba(255,255,255,.2);--lg-sh:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.06),0 14px 40px rgba(0,0,0,.45);--lg-blur:blur(22px) saturate(180%)}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--fg);background:var(--bg);overflow-x:hidden;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+img{display:block}a{color:inherit}
+.en{font-family:var(--disp);letter-spacing:.01em}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate}
+.slides{position:absolute;inset:0;z-index:-3}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.6s ease,transform 7s ease-out}
+.slides img.on{opacity:1;transform:scale(1)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--bg) 0%,rgba(11,6,4,.82) 30%,rgba(11,6,4,.2) 62%,rgba(11,6,4,.45) 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 40% at 50% 100%,rgba(255,90,54,.28),transparent 70%)}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 18px 0}
+.top .logo{width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 8px 26px rgba(0,0,0,.55),0 0 0 3px rgba(255,255,255,.12)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:800;background:var(--lg-bg);border:1px solid var(--lg-bd);box-shadow:var(--lg-sh);-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 0 rgba(37,211,102,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.hcontent{max-width:620px;margin:0 auto;width:100%;padding:0 20px 34px;text-align:center}
+.kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--sun);margin-bottom:12px}
+h1{margin:0;font-family:var(--disp);font-weight:900;font-size:clamp(44px,13vw,84px);line-height:.95;letter-spacing:-.01em;text-shadow:0 6px 40px rgba(0,0,0,.6)}
+h1 span{display:block;font-family:var(--font);font-size:clamp(22px,6.2vw,34px);font-weight:900;margin-top:14px;line-height:1.2}
+h1 mark{background:var(--acc);color:#120604;padding:0 .18em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hsub{margin:16px auto 0;max-width:30em;color:var(--fg-2);font-size:17px;line-height:1.6}
+.hsub b{color:#fff}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;padding:18px 22px;border-radius:22px;text-decoration:none;font-weight:900;font-size:19px;position:relative;overflow:hidden;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn svg{width:28px;height:28px;flex:0 0 auto}
+.btn small{display:block;font-weight:600;font-size:13px;opacity:.75;margin-top:2px}
+.btn.wa{color:#06130b;background:linear-gradient(135deg,#2ee07a,#1fb85a);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -8px 20px rgba(0,0,0,.18),0 14px 40px rgba(37,211,102,.35)}
+.btn.wa svg{fill:#06130b}
+.btn.wa::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.4s ease-in-out infinite}
+@keyframes shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.hcontent .btn{margin-top:22px}
+.proof{margin:12px 0 0;font-size:14px;color:var(--fg-2)}
+.proof b{color:#fff}
+/* sections */
+.wrap{max-width:620px;margin:0 auto;padding:0 18px}
+section{padding:46px 0 10px}
+.eyebrow{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--sun);text-align:center}
+h2{margin:0 0 14px;font-size:clamp(26px,7vw,36px);line-height:1.15;font-weight:900;text-align:center}
+.lead{margin:0 auto;color:var(--fg-2);font-size:17px;line-height:1.7;text-align:center;max-width:32em}
+.lead b{color:#fff}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.vs div{padding:18px 14px;border-radius:22px;text-align:center;background:var(--lg-bg);border:1px solid var(--lg-bd);box-shadow:var(--lg-sh);-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur)}
+.vs b{display:block;font-family:var(--disp);font-size:30px;line-height:1}
+.vs span{display:block;margin-top:8px;font-size:14px;color:var(--fg-2);line-height:1.4}
+.vs .no b{color:rgba(255,255,255,.45);text-decoration:line-through;text-decoration-color:var(--acc);text-decoration-thickness:3px}
+.vs .yes{background:linear-gradient(160deg,rgba(255,90,54,.35),rgba(255,90,54,.06) 60%),var(--lg-bg)}
+.vs .yes b{color:var(--sun)}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.pillar{padding:18px 16px;border-radius:22px;background:var(--lg-bg);border:1px solid var(--lg-bd);box-shadow:var(--lg-sh);-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur)}
+.pillar em{font-style:normal;font-size:26px;display:block}
+.pillar b{display:block;font-size:17px;font-weight:900;margin-top:8px}
+.pillar span{display:block;margin-top:6px;font-size:14px;color:var(--fg-2);line-height:1.5}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
+.strip img{width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.strip img:nth-child(2){transform:translateY(-16px)}
+.steps{counter-reset:s;display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.step{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:20px;background:var(--lg-bg);border:1px solid var(--lg-bd);box-shadow:var(--lg-sh)}
+.step::before{counter-increment:s;content:counter(s);flex:0 0 38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--disp);font-weight:900;background:var(--acc);color:#120604}
+.step p{margin:0;font-size:15.5px;line-height:1.5}
+.step b{display:block;font-size:16.5px}
+details{margin-top:10px;border-radius:18px;background:var(--lg-bg);border:1px solid var(--lg-bd);overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:800;font-size:16px;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--sun);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0;padding:0 18px 16px;color:var(--fg-2);line-height:1.6}
+.final{margin:40px 0 0;padding:28px 20px;border-radius:28px;text-align:center;background:linear-gradient(160deg,rgba(255,90,54,.3),rgba(142,28,6,.15) 60%),var(--lg-bg);border:1px solid var(--lg-bd);box-shadow:var(--lg-sh)}
+.final h2{margin-bottom:8px}
+.final .btn{margin-top:18px}
+.spons{display:flex;flex-direction:column;align-items:center;gap:6px;margin:34px auto 10px;text-decoration:none}
+.spons .sb{font-size:11px;letter-spacing:.14em;color:#fff;font-weight:600}
+.spons img{height:22px;width:auto}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,rgba(11,6,4,.96),rgba(11,6,4,.7) 70%,transparent);transform:translateY(120%);transition:transform .35s ease}
+.dock.show{transform:none}
+.dock .btn{max-width:520px;margin:0 auto;padding:15px 18px;font-size:17px}
+@media (min-width:700px){.pillars{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){.slides img,.btn.wa::after,.pill i{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="slides" aria-hidden="true">
+    <img class="on" src="/euforia/crowd.jpg" alt="">
+    <img src="/euforia/morro.jpg" alt="">
+    <img src="/euforia/itacare.jpg" alt="">
+    <img src="/euforia/hero-poster.jpg" alt="">
+  </div>
+  <div class="top"><img class="logo" src="{{LOGO}}" alt="בְּלִי פִילְטֵרִים"><span class="pill"><i></i>{{MEMBERS}} מטיילים בקבוצה</span></div>
+  <div class="hcontent">
+    <span class="kicker">מסיבות וילות · דרום אמריקה</span>
+    <h1>למה מי מת?<span>למה לשלם <mark>200 דולר</mark> על מסיבה?</span></h1>
+    <p class="hsub">מסיבות בוילות פרטיות לאורך המסלול בדרום אמריקה, <b>חבריות בלבד</b>. בלי הפקות מנופחות, בלי כרטיס במחיר של טיסה פנימית, ועם האנשים שפגשתם בדרך.</p>
+    <a class="btn wa" href="{{GROUP_LINK}}" target="_blank" rel="noopener">{{WA_SVG}}<span>להצטרפות לקבוצה<small>בחינם · כל המסיבות מתפרסמות שם</small></span></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <p class="eyebrow">ככה זה נראה</p>
+    <h2>אותה מסיבה. בלי החשבון.</h2>
+    <p class="lead">מטיילים שפגשו מטיילים, וילה עם בריכה, סאונד טוב ורחבה עד הבוקר. <b>פחות קהל ויותר חברים, פחות כסף ויותר לילה.</b></p>
+    <div class="vs">
+      <div class="no"><b>200$</b><span>כרטיס למסיבה של הפקה גדולה</span></div>
+      <div class="yes"><b>מחיר של חברים</b><span>מסיבת וילה חברית עם השבט שלכם</span></div>
+    </div>
+    <div class="strip"><img src="/euforia/nature.jpg" alt="" loading="lazy"><img src="/euforia/floripa.jpg" alt="" loading="lazy"><img src="/euforia/dj.jpg" alt="" loading="lazy"></div>
+  </section>
+
+  <section>
+    <p class="eyebrow">למה דווקא וילה</p>
+    <h2>בלי פוזות ובלי שטויות</h2>
+    <div class="pillars">
+      <div class="pillar"><em>🏡</em><b>וילות פרטיות</b><span>בריכה, נוף ורחבה משלנו, רחוק מהמועדונים של התיירים.</span></div>
+      <div class="pillar"><em>🤝</em><b>חבריות בלבד</b><span>רק מי שבקבוצה. אין כרטיסים לקהל הרחב ואין זרים בדלת.</span></div>
+      <div class="pillar"><em>💸</em><b>מחיר של חברים</b><span>מתחלקים בוילה ובסאונד, לא מממנים הפקה של מישהו אחר.</span></div>
+      <div class="pillar"><em>🌎</em><b>לאורך המסלול</b><span>מסיבות בכל מקום שבו נמצאים מטיילים בדרום אמריקה.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">איך מצטרפים</p>
+    <h2>שלושה צעדים וזהו</h2>
+    <div class="steps">
+      <div class="step"><p><b>נכנסים לקבוצה</b>לוחצים על הכפתור הירוק, ההצטרפות בחינם.</p></div>
+      <div class="step"><p><b>רואים מה קורה לידכם</b>מיקומים, תאריכים ופרטים על כל מסיבה מתפרסמים בקבוצה.</p></div>
+      <div class="step"><p><b>מגיעים עם החבר׳ה</b>וילה, סאונד, בריכה, ועד הזריחה.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">שאלות</p>
+    <h2>לפני שנכנסים</h2>
+    <details><summary>כמה עולה להצטרף לקבוצה?</summary><p>כלום. ההצטרפות לקבוצה בחינם לגמרי.</p></details>
+    <details><summary>איפה המסיבות?</summary><p>בוילות לאורך המסלול בדרום אמריקה. המיקום והפרטים של כל מסיבה נשלחים בקבוצה.</p></details>
+    <details><summary>מה זה "חבריות בלבד"?</summary><p>המסיבות פתוחות רק לחברי הקבוצה. אין מכירת כרטיסים לקהל הרחב, וככה האווירה נשארת של חברים.</p></details>
+    <details><summary>אני עוד לא בדרום אמריקה, שווה להיכנס?</summary><p>כן. ככה תדעו מה קורה ואיפה עוד לפני שאתם נוחתים.</p></details>
+  </section>
+
+  <div class="final">
+    <h2>נתראה בוילה הבאה</h2>
+    <p class="lead">{{MEMBERS}} מטיילים כבר בפנים. ההצטרפות בחינם.</p>
+    <a class="btn wa" href="{{GROUP_LINK}}" target="_blank" rel="noopener">{{WA_SVG}}<span>להצטרפות לקבוצה</span></a>
+  </div>
+
+  <div class="spons"><span class="sb">Sponsored by</span><img src="/euforia/deal.png" alt="DEAL"></div>
+</main>
+
+<div class="dock" id="dock"><a class="btn wa" href="{{GROUP_LINK}}" target="_blank" rel="noopener">{{WA_SVG}}<span>להצטרפות לקבוצה · בחינם</span></a></div>
+
+<script>
+(function(){
+  var s=document.querySelectorAll('.slides img'),i=0;
+  if(s.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(function(){s[i].classList.remove('on');i=(i+1)%s.length;s[i].classList.add('on');},4200);}
+  var d=document.getElementById('dock'),h=document.querySelector('.hcontent .btn');
+  function f(){var r=h.getBoundingClientRect();d.classList.toggle('show',r.bottom<0);}
+  addEventListener('scroll',f,{passive:true});f();
+})();
+</script>
+</body>
+</html>
