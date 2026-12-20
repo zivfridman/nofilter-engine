@@ -196,7 +196,7 @@ for pj in sorted((ROOT / "data" / "pages").glob("*.json")):
     if L.get("sitemap", True): urls_extra.append((f"/{L['path']}", TODAY, "weekly", "0.8"))
 
 # ---- static files
-(dist / "_redirects").write_text("/news/*  /index.html  200\n/event/*  /index.html  200\n/dj/*  /index.html  200\n/cat/*  /index.html  200\n")
+(dist / "_redirects").write_text("/200  https://chat.whatsapp.com/CJdzw9VamcF0r1BF9LfNn9  302!\n/news/*  /index.html  200\n/event/*  /index.html  200\n/dj/*  /index.html  200\n/cat/*  /index.html  200\n")
 (dist / "CNAME").write_text(SITE_URL.split("//")[1] + "\n")
 (dist / ".nojekyll").write_text("")
 (dist / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
