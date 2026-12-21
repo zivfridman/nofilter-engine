@@ -199,7 +199,7 @@ for pj in sorted((ROOT / "data" / "pages").glob("*.json")):
 (dist / "_redirects").write_text("/news/*  /index.html  200\n/event/*  /index.html  200\n/dj/*  /index.html  200\n/cat/*  /index.html  200\n")
 
 # short links (GitHub Pages has no server redirects, so each is a tiny HTML page)
-for slug, target in {"200": "https://chat.whatsapp.com/CJdzw9VamcF0r1BF9LfNn9", "sea": "https://chat.whatsapp.com/DxjYcuSYQAELCWLDTLh5AF"}.items():
+for slug, target in {"200": "https://chat.whatsapp.com/CJdzw9VamcF0r1BF9LfNn9"}.items():
     (dist / slug).mkdir(parents=True, exist_ok=True)
     (dist / slug / "index.html").write_text(f'<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={target}"><title>מעביר לקבוצה...</title><script>location.replace("{target}")</script></head><body><a href="{target}">לחצו כאן אם לא הועברתם</a></body></html>', encoding="utf-8")
 (dist / "CNAME").write_text(SITE_URL.split("//")[1] + "\n")
