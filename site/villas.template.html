@@ -74,17 +74,6 @@ h2{margin:0 0 14px;font-size:clamp(26px,7vw,36px);line-height:1.15;font-weight:9
 .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
 .strip img{width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .strip img:nth-child(2){transform:translateY(-16px)}
-.steps{counter-reset:s;display:flex;flex-direction:column;gap:10px;margin-top:20px}
-.step{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:20px;background:var(--lg-bg);border:1px solid var(--lg-bd);box-shadow:var(--lg-sh)}
-.step::before{counter-increment:s;content:counter(s);flex:0 0 38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--disp);font-weight:900;background:var(--acc);color:#120604}
-.step p{margin:0;font-size:15.5px;line-height:1.5}
-.step b{display:block;font-size:16.5px}
-details{margin-top:10px;border-radius:18px;background:var(--lg-bg);border:1px solid var(--lg-bd);overflow:hidden}
-summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:800;font-size:16px;display:flex;justify-content:space-between;gap:12px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:22px;line-height:1;color:var(--sun);transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{margin:0;padding:0 18px 16px;color:var(--fg-2);line-height:1.6}
 .final{margin:40px 0 0;padding:28px 20px;border-radius:28px;text-align:center;background:linear-gradient(160deg,rgba(255,90,54,.3),rgba(142,28,6,.15) 60%),var(--lg-bg);border:1px solid var(--lg-bd);box-shadow:var(--lg-sh)}
 .final h2{margin-bottom:8px}
 .final .btn{margin-top:18px}
@@ -133,26 +122,6 @@ details p{margin:0;padding:0 18px 16px;color:var(--fg-2);line-height:1.6}
       <div class="pillar"><b>מחירים חבריים</b><span>בלי מערכות כרטיסים ובלי עמלות. תשלום בביט או במזומן בלבד.</span></div>
       <div class="pillar"><b>לאורך המסלול</b><span>מסיבות בכל מקום שבו נמצאים מטיילים בדרום אמריקה.</span></div>
     </div>
-  </section>
-
-  <section>
-    <p class="eyebrow">איך מצטרפים</p>
-    <h2>שלושה צעדים וזהו</h2>
-    <div class="steps">
-      <div class="step"><p><b>נכנסים לקבוצה</b>לוחצים על הכפתור הירוק, ההצטרפות בחינם.</p></div>
-      <div class="step"><p><b>רואים מה קורה לידכם</b>מיקומים, תאריכים ופרטים על כל מסיבה מתפרסמים בקבוצה.</p></div>
-      <div class="step"><p><b>מגיעים עם החבר׳ה</b>וילה, סאונד, בריכה, ועד הזריחה.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <p class="eyebrow">שאלות</p>
-    <h2>לפני שנכנסים</h2>
-    <details><summary>כמה עולה להצטרף לקבוצה?</summary><p>כלום. ההצטרפות לקבוצה בחינם לגמרי.</p></details>
-    <details><summary>איך משלמים?</summary><p>בביט או במזומן בלבד, במחירים חבריים.</p></details>
-    <details><summary>איפה המסיבות?</summary><p>בוילות לאורך המסלול בדרום אמריקה. המיקום והפרטים של כל מסיבה נשלחים בקבוצה.</p></details>
-    <details><summary>מה זה "חבריות בלבד"?</summary><p>המסיבות פתוחות רק לחברי הקבוצה. אין מכירת כרטיסים לקהל הרחב, וככה האווירה נשארת של חברים.</p></details>
-    <details><summary>אני עוד לא בדרום אמריקה, שווה להיכנס?</summary><p>כן. ככה תדעו מה קורה ואיפה עוד לפני שאתם נוחתים.</p></details>
   </section>
 
   <div class="final">
