@@ -192,16 +192,23 @@ for pj in sorted((ROOT / "data" / "pages").glob("*.json")):
                f'<a class="btn grp soon en" href="https://wa.me/{L["phone"]}?text={urllib.parse.quote("היי, אשמח להצטרף לקבוצה הרשמית של אופוריה ברזיל 2027")}" target="_blank" rel="noopener"><span>Official group<b>SOON · TEXT US</b></span></a>')
         rep = {"GROUP_BTN_EN": grp_en, "TITLE": esc(L["title"]), "DESC": esc(L["desc"]), "URL": url, "OG": SITE_URL + "/euforia/hero-poster.jpg", "LOGO": LOGO, "SEASON": esc(L["season"]), "DATES": esc(L["dates"]),
                "PHONE": L["phone"], "WA_TEXT": urllib.parse.quote(L["wa_text"]), "WA_SVG": WA_SVG, "GROUP_BTN": grp, "GROUP_URL": gl or f"https://wa.me/{L['phone']}?text={urllib.parse.quote('היי, אשמח להצטרף לקבוצה הרשמית של אופוריה ברזיל 2027')}", "GROUP_SOON_LABEL": "לקבוצה", "INTRO": esc(L["intro"]), "PILLARS": "".join(f'<div class="pillar"><b>{esc(x)}</b><span>{esc(y)}</span></div>' for x, y in L.get("pillars", [])), "EVENTS": evs, "PLACES": places, "FAQ": faq}
-    write("/" + L["path"], fill(t, rep))
+    html_out = fill(t, rep)
+    if 'id="redbtn"' not in html_out:  # /sea has its own red-button counter; every other landing page counts clicks automatically
+        html_out = html_out.replace("</body>", f'<script defer src="https://vamos-trip.com/sea-clicks/c.js" data-p="{L["path"]}"></script>\n</body>')
+    write("/" + L["path"], html_out)
     if L.get("sitemap", True): urls_extra.append((f"/{L['path']}", TODAY, "weekly", "0.8"))
 
 # ---- static files
 (dist / "_redirects").write_text("/news/*  /index.html  200\n/event/*  /index.html  200\n/dj/*  /index.html  200\n/cat/*  /index.html  200\n")
 
 # short links (GitHub Pages has no server redirects, so each is a tiny HTML page)
+def count_js(slug):  # counts an opening of the short link, then the redirect goes on as usual
+    return ('try{var q=new URLSearchParams(location.search),r=document.referrer+navigator.userAgent,s=q.get("from")||q.get("utm_source")||(/instagram/i.test(r)?"instagram":/facebook|FBAN|FBAV/i.test(r)?"facebook":/tiktok/i.test(r)?"tiktok":/whatsapp/i.test(r)?"whatsapp":""),v=localStorage.getItem("nf_v")||"";'
+            'if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("nf_v",v)}'
+            'navigator.sendBeacon("https://vamos-trip.com/sea-clicks/hit.php",JSON.stringify({p:"' + slug + '",k:"פתיחת הקישור",v:v,s:s}))}catch(e){}')
 for slug, target in {"200": "https://chat.whatsapp.com/CJdzw9VamcF0r1BF9LfNn9"}.items():
     (dist / slug).mkdir(parents=True, exist_ok=True)
-    (dist / slug / "index.html").write_text(f'<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={target}"><title>מעביר לקבוצה...</title><script>location.replace("{target}")</script></head><body><a href="{target}">לחצו כאן אם לא הועברתם</a></body></html>', encoding="utf-8")
+    (dist / slug / "index.html").write_text(f'<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><noscript><meta http-equiv="refresh" content="0;url={target}"></noscript><title>מעביר לקבוצה...</title><script>{count_js(slug)}location.replace("{target}")</script></head><body><a href="{target}">לחצו כאן אם לא הועברתם</a></body></html>', encoding="utf-8")
 (dist / "CNAME").write_text(SITE_URL.split("//")[1] + "\n")
 (dist / ".nojekyll").write_text("")
 (dist / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
