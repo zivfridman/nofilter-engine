@@ -75,7 +75,7 @@ h2{font-family:var(--he);font-size:26px;font-weight:800;margin:42px 0 18px}h2::a
   <div class="wa">
     <b>זה ממש לא כל הפרטים 👀</b>
     <p>כל השאר נמצא בקבוצת הוואטסאפ: כרטיסים, חדרים, ליין אפ ועדכונים לפני כולם.</p>
-    <a class="btn" href="{{GROUP_LINK}}" target="_blank" rel="noopener">{{WA_SVG}}לפרטים נוספים ורכישת כרטיסים, כנסו לכאן</a>
+    <a class="btn" id="redbtn" href="{{GROUP_LINK}}" target="_blank" rel="noopener">{{WA_SVG}}לפרטים נוספים ורכישת כרטיסים, כנסו לכאן</a>
     <small>{{MEMBERS}} כבר בפנים</small>
   </div>
   <div class="facts">
@@ -98,5 +98,14 @@ h2{font-family:var(--he);font-size:26px;font-weight:800;margin:42px 0 18px}h2::a
   <a class="spons" href="https://deal-app.net" target="_blank" rel="noopener"><img src="/posters/sponsored-by-deal.png" alt="Sponsored by DEAL" width="120"></a>
 </main>
 <div class="sticky"><a class="btn" href="{{GROUP_LINK}}" target="_blank" rel="noopener">{{WA_SVG}}לפרטים נוספים ורכישת כרטיסים, כנסו לכאן</a></div>
+<script>
+/* counts clicks on the red button only; never blocks the link */
+(function(){var b=document.getElementById("redbtn");if(!b)return;
+var q=new URLSearchParams(location.search),r=document.referrer,u=navigator.userAgent,s=q.get("from")||q.get("utm_source")||"";
+if(!s)s=/Instagram/i.test(u)||/instagram\./i.test(r)?"instagram":/FBAN|FBAV/i.test(u)||/facebook\./i.test(r)?"facebook":/tiktok/i.test(u+r)?"tiktok":/whatsapp/i.test(r)?"whatsapp":/google\./i.test(r)?"google":"";
+var v="";try{v=localStorage.getItem("nf_v")||"";if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("nf_v",v)}}catch(e){}
+b.addEventListener("click",function(){try{var d=JSON.stringify({b:"red",v:v,s:s}),U="https://vamos-trip.com/sea-clicks/hit.php";
+if(!(navigator.sendBeacon&&navigator.sendBeacon(U,d)))fetch(U,{method:"POST",body:d,mode:"no-cors",keepalive:true})}catch(e){}})})();
+</script>
 </body>
 </html>
