@@ -56,6 +56,17 @@ h1{margin:4px 0 0;font-size:clamp(30px,8vw,40px);line-height:1.1;font-weight:900
 .foot a{color:var(--fg-2);text-decoration:none}.foot a:hover{color:#fff}
 .deal{text-align:center;color:rgba(255,255,255,.45);font-size:12px}
 @media (max-width:380px){.tiles{grid-template-columns:1fr}.tile{min-height:200px}}
+
+.rb{margin:10px 0 0;padding:24px 18px;border-radius:22px;text-align:center;background:linear-gradient(160deg,#ff1f2d,#d90416);border:2px solid #ff6b74;animation:rbglow 1.5s ease-in-out infinite}
+.rb b{display:block;font-size:24px;white-space:nowrap;font-weight:900;line-height:1.3}
+.rb p{margin:8px 0 12px;font-size:16px;line-height:1.6;color:#fff}
+.rb .go{display:block;font-size:40px;font-weight:900;line-height:1.05;margin:2px 0 16px;text-shadow:0 3px 14px rgba(0,0,0,.3)}
+.rb a{display:flex;align-items:center;justify-content:center;gap:10px;padding:17px 18px;border-radius:999px;background:#fff;color:#c00012;font-size:19px;font-weight:900;line-height:1.3;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.28);animation:rbpulse 1.5s ease-in-out infinite}
+.rb a svg{width:28px;height:28px;flex:none;fill:#1fb855}
+@keyframes rbpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes rbglow{0%,100%{box-shadow:0 14px 44px rgba(255,31,45,.45)}50%{box-shadow:0 14px 64px rgba(255,31,45,.85)}}
+@media (prefers-reduced-motion:reduce){.rb,.rb a{animation:none}}
+.rb{margin:18px 0;color:#fff}
 </style>
 </head>
 <body>
@@ -65,6 +76,13 @@ h1{margin:4px 0 0;font-size:clamp(30px,8vw,40px);line-height:1.1;font-weight:900
   <h1>{{TITLE}}</h1>
   <p class="sub">{{SUBTITLE}}</p>
   <a class="wa" href="https://wa.me/{{PHONE}}?text={{WA_TEXT}}" target="_blank" rel="noopener">{{WA_SVG}}<span>כתבו לי בווטסאפ<small>עונה מהר, בלי בוטים</small></span></a>
+
+  <div class="rb">
+    <b>זה ממש לא כל הפרטים 👀</b>
+    <p>כל השאר נמצא בקבוצת הוואטסאפ: כרטיסים, קודי הנחה ועדכונים לפני כולם.</p>
+    <span class="go">תיכנסו עכשיו 👇</span>
+    <a href="{{GROUP_LINK}}" target="_blank" rel="noopener">{{WA_SVG}}לקבוצת הוואטסאפ, כנסו לכאן</a>
+  </div>
   <div class="tiles">
     <a class="tile group" href="{{GROUP_LINK}}" target="_blank" rel="noopener"><div class="bigicon"><span class="avatar"><img src="{{GROUP_IMG}}" alt=""><i>{{WA_SVG}}</i></span></div><div class="fade"></div><div class="t"><b>{{GROUP_LABEL}}</b><span>{{GROUP_SUB}}</span><em class="cta" style="font-style:normal">הצטרפו לקבוצה ›</em></div></a>
     <a class="tile event" href="{{EVENT_LINK}}" target="_blank" rel="noopener">{{EVENT_IMG}}<div class="fade"></div><div class="ic">{{EVENT_EMOJI}}</div><div class="t"><b>{{EVENT_LABEL}}</b><span>{{EVENT_SUB}}</span><em class="cta" style="font-style:normal">לכרטיסים ›</em></div></a>
