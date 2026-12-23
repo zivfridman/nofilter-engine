@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{URL}}">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:image" content="{{OG}}">
+<meta property="og:url" content="{{URL}}">
+<meta name="theme-color" content="#071530">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap">
+<style>
+:root{--font:Heebo,Arial,sans-serif;--disp:"Cormorant Garamond",Georgia,serif;--he:Heebo,Arial,sans-serif;--fg:#fff;--fg-2:rgba(255,255,255,.75);--gold:#ffd36b;--sea:#5fd3ff;--wa:#25d366;--bg:#071530;
+--glass:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 50%,rgba(255,255,255,.09));--bd:rgba(255,255,255,.18)}
+*{box-sizing:border-box}html{background:var(--bg)}
+body{margin:0;text-align:center;font-weight:400;font-family:var(--font);color:var(--fg);background:var(--bg);overflow-x:hidden;padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+.en{font-family:var(--disp);letter-spacing:.06em;font-weight:700}
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero .ph{position:relative;max-width:620px;margin:0 auto;overflow:hidden}.hero img.bg{width:100%;aspect-ratio:1;object-fit:cover}.hero .ph::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(to top,var(--bg),transparent)}
+@keyframes zoom{from{transform:scale(1.1)}to{transform:scale(1)}}
+.hero .in{position:relative;margin-top:-28px;padding:0 22px 30px;max-width:620px;margin:0 auto;width:100%}
+.kick{display:inline-flex;gap:8px;align-items:center;padding:7px 16px;border-radius:999px;font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--gold);background:var(--glass);border:1px solid var(--bd);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+h1{margin:6px 0 6px;font-size:40px;line-height:1.05;font-weight:600}
+h1 small{display:block;font-family:var(--he);font-size:23px;font-weight:800;color:var(--gold);margin-top:14px;letter-spacing:.01em}h1::after{content:"";display:block;width:56px;height:1px;background:var(--gold);margin:18px auto 0;opacity:.7}
+.lead{font-size:17px;line-height:1.7;color:var(--fg-2);margin:14px auto 26px;max-width:440px}
+.btn{display:flex;flex-direction:row;gap:10px;align-items:center;justify-content:center;width:100%;padding:16px 20px;border-radius:999px;background:linear-gradient(135deg,#f7e3a1,#d4a84a 55%,#f3d684);color:#1a1205;font-family:var(--he);font-size:19px;font-weight:800;box-shadow:0 12px 34px rgba(212,168,74,.35)}
+.btn svg{width:24px;height:24px;flex:none}
+.btn small{display:block;font-family:var(--font);font-size:12px;font-weight:500;opacity:.75;margin-top:2px}
+main{max-width:620px;margin:0 auto;padding:0 22px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 30px}
+.fact{padding:18px 12px;border-radius:18px;background:var(--glass);border:1px solid var(--bd)}
+.fact span{display:block;font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--gold);margin-bottom:6px}
+.fact b{font-family:var(--he);font-size:19px;font-weight:700;line-height:1.35}
+h2{font-family:var(--he);font-size:26px;font-weight:800;margin:42px 0 18px}h2::after{content:"";display:block;width:40px;height:1px;background:var(--gold);margin:12px auto 0;opacity:.7}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tl li{padding:16px;border-radius:18px;border:1px solid rgba(255,211,107,.22);background:var(--glass)}
+.tl b{display:block;font-family:var(--disp);font-size:26px;font-weight:600;color:var(--gold);letter-spacing:.06em}
+.tl p{margin:4px 0 0;color:var(--fg-2);line-height:1.5}
+.cards{display:grid;gap:12px}
+.card{padding:18px;border-radius:18px;background:var(--glass);border:1px solid var(--bd)}
+.card b{display:block;font-family:var(--he);font-size:20px;font-weight:800;margin-bottom:6px}
+.card p{margin:0;color:var(--fg-2);font-size:16px;line-height:1.6}
+.lu span{display:block;font-size:19px;color:#fff;margin-top:4px}.lu span:first-child{font-size:19px}.lu em{display:block;font-style:normal;font-size:11px;letter-spacing:.2em;color:var(--gold);margin:2px 0 6px}
+.poster{border-radius:22px;overflow:hidden;margin:30px 0 0;border:1px solid var(--bd)}
+.note{font-size:13px;color:var(--fg-2);line-height:1.6;margin:22px 0 0}
+.spons{display:block;width:120px;margin:34px auto 10px}.spons img{width:120px;height:auto}
+.spons b{display:block;font-family:Heebo,sans-serif;font-weight:800;font-size:18px;color:#a35bff;margin-top:2px}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,rgba(7,21,48,.96) 60%,transparent);z-index:9}
+.sticky .btn{max-width:588px;margin:0 auto}
+.wa{margin:6px 0 30px;padding:22px 18px;border-radius:22px;background:linear-gradient(160deg,#ff1f2d,#d90416);border:2px solid #ff6b74;box-shadow:0 14px 44px rgba(255,31,45,.45)}
+.wa b{display:block;font-size:22px;font-weight:900;line-height:1.3}
+.wa p{margin:8px 0 16px;font-size:16px;line-height:1.6;color:#fff}
+.wa .btn{font-size:17px;line-height:1.3;padding:14px 18px;background:#fff;color:#c00012;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.wa .btn svg{fill:#1fb855}
+.wa small{display:block;margin-top:10px;font-size:14px;font-weight:700;color:#fff}
+.sticky .btn{font-size:17px;line-height:1.3;padding:14px 18px;background:var(--wa);color:#fff;box-shadow:0 12px 34px rgba(37,211,102,.35)}.sticky .btn svg{fill:#fff}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="ph"><img class="bg" src="/posters/dibur-vegas.jpg" alt="DIBUR FESTIVAL - VEGAS EDITION"></div>
+  <div class="in">
+    <h1><span class="en">DIBUR FESTIVAL<br>VEGAS EDITION</span><small>סילבסטר בסגנון לאס וגאס בשרון</small></h1>
+  </div>
+</section>
+<main>
+  <div class="wa">
+    <b>זה ממש לא כל הפרטים 👀</b>
+    <p>כל השאר נמצא בקבוצת הוואטסאפ: כרטיסים, הנחות, ליין אפ ועדכונים לפני כולם.</p>
+    <a class="btn" href="{{GROUP_LINK}}" target="_blank" rel="noopener">{{WA_SVG}}לפרטים נוספים ורכישת כרטיסים, כנסו לכאן</a>
+  </div>
+  <div class="facts">
+    <div class="fact"><span>מתי</span><b>חמישי, 31.12.2026</b></div>
+    <div class="fact"><span>שעות</span><b>מ־22:30 עד הבוקר</b></div>
+    <div class="fact" style="grid-column:1/-1"><span>איפה</span><b>השרון · המיקום המדויק נשלח ביום האירוע</b></div>
+  </div>
+
+
+
+  <h2>מה מחכה לכם</h2>
+  <div class="cards">
+    <div class="card"><b>אלכוהול חופשי כל הלילה</b><p>מרימים כוסית מהכניסה ועד הסוף, ונכנסים לשנה החדשה כמו שצריך.</p></div>
+    <div class="card"><b>וגאס בשרון</b><p>שטיח אדום בכניסה, תפאורה בהשראת עיר האורות ובמה מרכזית של 5 מטר.</p></div>
+    <div class="card"><b>חצות</b><p>מופע פירוטכניקה וספירה לאחור של כל הקהל ביחד.</p></div>
+    <div class="card"><b>עוד בפנים</b><p>נגני דרבוקה בלייב, עמדת קעקועים ועמדת צילום מגנטים.</p></div>
+    <div class="card"><b>הליין אפ</b><p class="lu"><span class="en">YUVAL SHALOM B2B ITAMAR</span><span class="en">ADIR COHEN B2B ROY</span><span class="en">OR LEVI B2B NOAM</span><span class="en">BARAK MIZRAHI B2B GUY</span><span class="en">ELIYA PERETZ B2B TOM</span></p></div>
+    <div class="card"><b>קוד לבוש: יוקרה בלבד</b><p>שמלות ערב, חליפות, הופעה אלגנטית ומוקפדת.</p></div>
+  </div>
+
+
+  <p class="note">כניסה מגיל 20 ומעלה, עם תעודה מזהה פיזית בלבד. צילום של תעודה לא יתקבל.</p>
+  <a class="spons" href="https://deal-app.net" target="_blank" rel="noopener"><img src="/posters/sponsored-by-deal.png" alt="Sponsored by DEAL" width="120"></a>
+</main>
+<div class="sticky"><a class="btn" href="{{GROUP_LINK}}" target="_blank" rel="noopener">{{WA_SVG}}לפרטים נוספים ורכישת כרטיסים, כנסו לכאן</a></div>
+</body>
+</html>
